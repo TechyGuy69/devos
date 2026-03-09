@@ -50,6 +50,7 @@ export function useOS() {
       if (savedFS) {
         try {
           const parsed = JSON.parse(savedFS);
+          // Clean up legacy items
           const cleaned = parsed.filter((item: FSItem) => 
             !['README.txt', 'My Projects', 'readme.text', 'my project'].includes(item.name?.toLowerCase())
           );
@@ -65,7 +66,7 @@ export function useOS() {
       const savedWallpaper = localStorage.getItem('devos_wallpaper');
       if (savedWallpaper) setCurrentWallpaperId(savedWallpaper);
 
-      // Check power state last
+      // Restore session state
       const isRunning = sessionStorage.getItem('portfolio_running');
       if (isRunning === 'true') {
         setPowerState('running');

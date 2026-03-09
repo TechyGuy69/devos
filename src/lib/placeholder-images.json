@@ -7,40 +7,34 @@
       "imageHint": "abstract wallpaper"
     },
     {
-      "id": "cyber-grid",
-      "description": "Cyberpunk Digital Grid",
-      "imageUrl": "https://picsum.photos/seed/cybergrid/1920/1080",
-      "imageHint": "cyberpunk grid"
+      "id": "cyber-city",
+      "description": "Cyberpunk Neon Cityscape",
+      "imageUrl": "https://picsum.photos/seed/cybercity/1920/1080",
+      "imageHint": "cyberpunk city"
     },
     {
-      "id": "ai-network",
-      "description": "Neural AI Network",
-      "imageUrl": "https://picsum.photos/seed/ainetwork/1920/1080",
-      "imageHint": "neural network"
+      "id": "misty-mountains",
+      "description": "Ethereal Misty Mountains",
+      "imageUrl": "https://picsum.photos/seed/mountains/1920/1080",
+      "imageHint": "misty mountains"
     },
     {
-      "id": "hacker-green",
-      "description": "Terminal Matrix Code",
-      "imageUrl": "https://picsum.photos/seed/matrixcode/1920/1080",
-      "imageHint": "matrix code"
-    },
-    {
-      "id": "dark-aurora",
-      "description": "Deep Space Aurora",
-      "imageUrl": "https://picsum.photos/seed/auroradark/1920/1080",
-      "imageHint": "dark aurora"
-    },
-    {
-      "id": "minimal-code",
-      "description": "Minimalist Code Editor",
-      "imageUrl": "https://picsum.photos/seed/minimalcode/1920/1080",
-      "imageHint": "code editor"
-    },
-    {
-      "id": "abstract-nebula",
-      "description": "Abstract Galactic Nebula",
+      "id": "starlit-night",
+      "description": "Deep Space Nebula",
       "imageUrl": "https://picsum.photos/seed/nebula/1920/1080",
-      "imageHint": "abstract nebula"
+      "imageHint": "starlit night"
+    },
+    {
+      "id": "minimal-dark",
+      "description": "Minimalist Dark Texture",
+      "imageUrl": "https://picsum.photos/seed/darktext/1920/1080",
+      "imageHint": "minimal dark"
+    },
+    {
+      "id": "forest-dream",
+      "description": "Enchanted Pine Forest",
+      "imageUrl": "https://picsum.photos/seed/forest/1920/1080",
+      "imageHint": "forest pine"
     }
   ]
 }

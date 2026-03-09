@@ -44,21 +44,24 @@ export default function OSPage() {
     }
   };
 
-  if (!os.isSystemInitialized) return <div className="w-screen h-screen bg-black" />;
+  // Prevent hydration flicker and blank screen by waiting for system initialization
+  if (!os.isSystemInitialized) {
+    return <div className="w-screen h-screen bg-black" />;
+  }
 
   return (
     <main 
       className="relative w-screen h-screen overflow-hidden font-body bg-black"
       style={{ '--primary': os.accentColor } as React.CSSProperties}
     >
-      {/* Background Wallpaper (always visible once powered on) */}
-      <AnimatePresence mode="popLayout">
+      {/* Immersive background remains visible once system starts or is running */}
+      <AnimatePresence>
         {os.powerState !== 'poweredOff' && (
-          <Wallpaper key="wallpaper" wallpaperId={os.currentWallpaperId} />
+          <Wallpaper key="global-wallpaper" wallpaperId={os.currentWallpaperId} />
         )}
       </AnimatePresence>
 
-      <AnimatePresence mode="sync">
+      <AnimatePresence mode="wait">
         {os.powerState === 'poweredOff' && (
           <PowerOffScreen key="power-off" onPowerOn={os.powerOn} />
         )}
@@ -73,14 +76,14 @@ export default function OSPage() {
 
         {os.powerState === 'running' && (
           <motion.div 
-            key="os-ui"
+            key="os-running-ui"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="absolute inset-0 w-full h-full"
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="absolute inset-0 w-full h-full z-10"
           >
-            {/* Desktop Icons & Logic */}
+            {/* Desktop Layer */}
             <Desktop 
               onOpenApp={os.openApp} 
               fileSystem={os.fileSystem}
@@ -99,8 +102,8 @@ export default function OSPage() {
               onShutdown={os.shutdown}
             />
 
-            {/* Window Management */}
-            <div className="absolute inset-0 pointer-events-none z-50">
+            {/* Window Management Layer */}
+            <div className="absolute inset-0 pointer-events-none z-20">
               <AnimatePresence>
                 {os.openWindows.map((win) => {
                   const app = APPLICATIONS.find(a => a.id === win.appId);
@@ -127,29 +130,30 @@ export default function OSPage() {
               </AnimatePresence>
             </div>
 
-            {/* Overlays */}
-            <StartMenu 
-              isOpen={os.isStartMenuOpen} 
-              onClose={() => os.setIsStartMenuOpen(false)} 
-              onOpenApp={os.openApp}
-              onShutdown={os.shutdown}
-            />
+            {/* UI Overlays Layer */}
+            <div className="z-30 relative h-full pointer-events-none">
+              <StartMenu 
+                isOpen={os.isStartMenuOpen} 
+                onClose={() => os.setIsStartMenuOpen(false)} 
+                onOpenApp={os.openApp}
+                onShutdown={os.shutdown}
+              />
 
-            <CommandPalette 
-              isOpen={os.isCommandPaletteOpen} 
-              onClose={() => os.setIsCommandPaletteOpen(false)} 
-              onOpenApp={os.openApp} 
-            />
+              <CommandPalette 
+                isOpen={os.isCommandPaletteOpen} 
+                onClose={() => os.setIsCommandPaletteOpen(false)} 
+                onOpenApp={os.openApp} 
+              />
 
-            {/* Dock */}
-            <Dock 
-              openWindows={os.openWindows} 
-              activeWindowId={os.activeWindowId}
-              onFocus={os.focusWindow}
-              onOpenApp={os.openApp}
-              onStartToggle={() => os.setIsStartMenuOpen(!os.isStartMenuOpen)}
-              onSearchToggle={() => os.setIsCommandPaletteOpen(true)}
-            />
+              <Dock 
+                openWindows={os.openWindows} 
+                activeWindowId={os.activeWindowId}
+                onFocus={os.focusWindow}
+                onOpenApp={os.openApp}
+                onStartToggle={() => os.setIsStartMenuOpen(!os.isStartMenuOpen)}
+                onSearchToggle={() => os.setIsCommandPaletteOpen(true)}
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
