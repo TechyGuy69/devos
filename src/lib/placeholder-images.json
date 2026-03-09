@@ -8,21 +8,39 @@
     },
     {
       "id": "cyber-grid",
-      "description": "Cyber Grid Wallpaper",
-      "imageUrl": "https://picsum.photos/seed/cyber/1920/1080",
+      "description": "Cyberpunk Digital Grid",
+      "imageUrl": "https://picsum.photos/seed/cybergrid/1920/1080",
       "imageHint": "cyberpunk grid"
     },
     {
       "id": "ai-network",
-      "description": "AI Network Wallpaper",
-      "imageUrl": "https://picsum.photos/seed/ai/1920/1080",
+      "description": "Neural AI Network",
+      "imageUrl": "https://picsum.photos/seed/ainetwork/1920/1080",
       "imageHint": "neural network"
     },
     {
       "id": "hacker-green",
-      "description": "Hacker Green Wallpaper",
-      "imageUrl": "https://picsum.photos/seed/matrix/1920/1080",
+      "description": "Terminal Matrix Code",
+      "imageUrl": "https://picsum.photos/seed/matrixcode/1920/1080",
       "imageHint": "matrix code"
+    },
+    {
+      "id": "dark-aurora",
+      "description": "Deep Space Aurora",
+      "imageUrl": "https://picsum.photos/seed/auroradark/1920/1080",
+      "imageHint": "dark aurora"
+    },
+    {
+      "id": "minimal-code",
+      "description": "Minimalist Code Editor",
+      "imageUrl": "https://picsum.photos/seed/minimalcode/1920/1080",
+      "imageHint": "code editor"
+    },
+    {
+      "id": "abstract-nebula",
+      "description": "Abstract Galactic Nebula",
+      "imageUrl": "https://picsum.photos/seed/nebula/1920/1080",
+      "imageHint": "abstract nebula"
     }
   ]
 }

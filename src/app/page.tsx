@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useOS } from '@/hooks/use-os';
@@ -13,6 +12,7 @@ import { ShutdownScreen } from '@/components/os/ShutdownScreen';
 import { PowerOffScreen } from '@/components/os/PowerOffScreen';
 import { AnimatePresence, motion } from 'framer-motion';
 import { APPLICATIONS } from '@/lib/os-data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 // App components
 import { About } from '@/components/apps/About';
@@ -56,7 +56,7 @@ export default function OSPage() {
         <Wallpaper wallpaperId={os.currentWallpaperId} />
       )}
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="sync">
         {os.powerState === 'poweredOff' && (
           <PowerOffScreen key="power-off" onPowerOn={os.powerOn} />
         )}
@@ -88,9 +88,10 @@ export default function OSPage() {
               updateItemPosition={os.updateItemPosition}
               onRefresh={() => console.log('System refreshed')}
               onWallpaperChange={() => {
-                const wallpapers = ['desktop-wallpaper', 'cyber-grid', 'ai-network', 'hacker-green'];
-                const nextIdx = (wallpapers.indexOf(os.currentWallpaperId) + 1) % wallpapers.length;
-                os.setCurrentWallpaperId(wallpapers[nextIdx]);
+                const wallpaperIds = PlaceHolderImages.map(img => img.id);
+                const currentIdx = wallpaperIds.indexOf(os.currentWallpaperId);
+                const nextIdx = (currentIdx + 1) % wallpaperIds.length;
+                os.setCurrentWallpaperId(wallpaperIds[nextIdx]);
               }}
               onAccentChange={os.setAccentColor}
               onShutdown={os.shutdown}
