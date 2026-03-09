@@ -89,7 +89,7 @@ export function WindowFrame({
           : "top-[12%] left-[18%] w-[880px] h-[580px] rounded-2xl shadow-xl",
         isActive 
           ? "ring-1 ring-primary/40 shadow-primary/10" 
-          : "opacity-95 grayscale-[0.1]"
+          : "opacity-95 grayscale-[0.05]"
       )}
     >
       {/* Enhanced Title Bar */}
@@ -111,21 +111,21 @@ export function WindowFrame({
         <div className="flex items-center gap-1.5">
           <button 
             onClick={(e) => { e.stopPropagation(); onMinimize(); }}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors text-white/40 hover:text-white"
+            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors text-white/40 hover:text-white outline-none"
             title="Minimize"
           >
             <Minus className="w-4 h-4" />
           </button>
           <button 
             onClick={(e) => { e.stopPropagation(); onMaximize(); }}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors text-white/40 hover:text-white"
+            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors text-white/40 hover:text-white outline-none"
             title={isMaximized ? "Restore" : "Maximize"}
           >
             {isMaximized ? <Copy className="w-3.5 h-3.5 rotate-180" /> : <Square className="w-3.5 h-3.5" />}
           </button>
           <button 
             onClick={(e) => { e.stopPropagation(); onClose(); }}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-destructive/20 transition-colors text-white/40 hover:text-destructive"
+            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-destructive/20 transition-colors text-white/40 hover:text-destructive outline-none"
             title="Close"
           >
             <X className="w-4 h-4" />

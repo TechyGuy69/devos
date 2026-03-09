@@ -28,7 +28,6 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Build a lightweight search index
   const searchableItems = useMemo(() => {
     const apps = APPLICATIONS.map(app => ({
       id: app.id,
@@ -76,9 +75,8 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
     return [...apps, ...files, ...commands];
   }, [os.fileSystem, onOpenApp, os.shutdown]);
 
-  // Filter items based on query
   const filteredItems = useMemo(() => {
-    if (!query.trim()) return searchableItems.slice(0, 6); // Show top 6 results when empty
+    if (!query.trim()) return searchableItems.slice(0, 6);
     const lowercaseQuery = query.toLowerCase();
     return searchableItems.filter(item => 
       item.name.toLowerCase().includes(lowercaseQuery) ||
@@ -86,12 +84,10 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
     );
   }, [query, searchableItems]);
 
-  // Handle focusing input on open
   useEffect(() => {
     if (isOpen) {
       setQuery('');
       setSelectedIndex(0);
-      // Short delay to ensure transition finishes
       const timer = setTimeout(() => inputRef.current?.focus(), 100);
       return () => clearTimeout(timer);
     }
@@ -119,7 +115,7 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[900] flex items-center justify-center p-4">
           <motion.div 
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
@@ -146,9 +142,6 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
                 }}
                 onKeyDown={handleKeyDown}
               />
-              <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white/5 border border-white/10 ml-2">
-                <span className="text-[10px] font-bold text-white/40 uppercase">Esc</span>
-              </div>
             </div>
 
             <div className="max-h-[400px] overflow-y-auto p-2 custom-scrollbar">
@@ -166,7 +159,7 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
                           onClose();
                         }}
                         className={cn(
-                          "w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all group text-left",
+                          "w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all group text-left outline-none",
                           isActive ? "bg-primary/20 border border-primary/30" : "bg-transparent border border-transparent hover:bg-white/5"
                         )}
                       >
@@ -189,45 +182,27 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
                             </span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          {isActive && (
-                            <span className="text-[10px] font-bold text-primary uppercase tracking-widest mr-2">
-                              Enter to Open
-                            </span>
-                          )}
-                          <ChevronRight className={cn(
-                            "w-4 h-4 transition-colors",
-                            isActive ? "text-primary" : "text-white/10"
-                          )} />
-                        </div>
+                        <ChevronRight className={cn(
+                          "w-4 h-4 transition-colors",
+                          isActive ? "text-primary" : "text-white/10"
+                        )} />
                       </button>
                     );
                   })}
                 </div>
               ) : (
                 <div className="py-12 flex flex-col items-center justify-center text-center space-y-3">
-                  <div className="p-4 rounded-full bg-white/5 border border-white/10">
-                    <Command className="w-8 h-8 text-white/20" />
-                  </div>
-                  <p className="text-white/40 text-sm font-medium italic">No results found for "{query}"</p>
+                  <p className="text-white/40 text-sm italic">No results found for "{query}"</p>
                 </div>
               )}
             </div>
 
             <div className="px-5 py-3 border-t border-white/5 bg-white/[0.02] flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-1.5">
-                  <kbd className="px-1.5 py-0.5 rounded-md bg-white/10 text-[9px] text-white/60 font-bold border border-white/10">↑↓</kbd>
-                  <span className="text-[9px] text-white/40 font-bold uppercase tracking-wider">Navigate</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <kbd className="px-1.5 py-0.5 rounded-md bg-white/10 text-[9px] text-white/60 font-bold border border-white/10">↵</kbd>
-                  <span className="text-[9px] text-white/40 font-bold uppercase tracking-wider">Open</span>
-                </div>
+                <span className="text-[9px] text-white/40 font-bold uppercase tracking-wider">↑↓ Navigate</span>
+                <span className="text-[9px] text-white/40 font-bold uppercase tracking-wider">↵ Open</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-[9px] text-white/20 font-bold uppercase tracking-widest">Command Palette</span>
-              </div>
+              <span className="text-[9px] text-white/20 font-bold uppercase tracking-widest">Command Palette</span>
             </div>
           </motion.div>
         </div>

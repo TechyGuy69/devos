@@ -113,15 +113,17 @@ export function OSProvider({ children }: { children: ReactNode }) {
 
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
-      const maxZ = Math.max(0, ...prev.map((w) => w.zIndex));
+      // BASE ZINDEX for windows starts at 600
+      const maxZ = Math.max(600, ...prev.map((w) => w.zIndex));
       return prev.map((w) => (w.id === id ? { ...w, zIndex: maxZ + 1, isMinimized: false } : w));
     });
     setActiveWindowId(id);
   }, []);
 
   const openApp = useCallback((appId: string, title: string, metadata?: WindowInstance['metadata']) => {
-    let existingId: string | null = null;
-    
+    setIsStartMenuOpen(false); // ALWAYS CLOSE MENU ON OPEN
+    setIsCommandPaletteOpen(false);
+
     setOpenWindows((prev) => {
       const existing = prev.find((w) => {
         if (appId === 'editor' && metadata?.fileId) return w.metadata?.fileId === metadata.fileId;
@@ -130,23 +132,38 @@ export function OSProvider({ children }: { children: ReactNode }) {
       });
 
       if (existing) {
-        existingId = existing.id;
+        // Use a timeout to focus after the state update cycle if needed, 
+        // but here we just return and trigger focus in the same cycle via a separate call
         return prev;
       }
 
       const newId = `${appId}-${Date.now()}`;
-      const maxZ = Math.max(0, ...prev.map((w) => w.zIndex));
+      const maxZ = Math.max(600, ...prev.map((w) => w.zIndex));
       const newWindow: WindowInstance = {
         id: newId, appId, title, isMinimized: false, isMaximized: false, zIndex: maxZ + 1, metadata
       };
-      setActiveWindowId(newId);
+      
       return [...prev, newWindow];
     });
 
-    if (existingId) focusWindow(existingId);
-    setIsStartMenuOpen(false);
-    setIsCommandPaletteOpen(false);
-  }, [focusWindow]);
+    // Handle focusing
+    setTimeout(() => {
+      setOpenWindows(prev => {
+        const win = prev.find(w => {
+          if (appId === 'editor' && metadata?.fileId) return w.metadata?.fileId === metadata.fileId;
+          if (appId === 'explorer' && metadata?.folderId) return w.metadata?.folderId === metadata.folderId;
+          return w.appId === appId;
+        });
+        if (win) {
+          const maxZ = Math.max(600, ...prev.map((w) => w.zIndex));
+          setActiveWindowId(win.id);
+          return prev.map(w => w.id === win.id ? { ...w, zIndex: maxZ + 1, isMinimized: false } : w);
+        }
+        return prev;
+      });
+    }, 0);
+
+  }, []);
 
   const closeWindow = useCallback((id: string) => {
     setOpenWindows((prev) => prev.filter((w) => w.id !== id));

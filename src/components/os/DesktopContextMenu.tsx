@@ -9,9 +9,7 @@ import {
   Image as ImageIcon, 
   Palette, 
   Power, 
-  Trash2, 
-  ChevronRight,
-  Edit2
+  ChevronRight
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -52,13 +50,13 @@ export function DesktopContextMenu({ x, y, onClose, onAction }: ContextMenuProps
 
   return (
     <>
-      <div className="fixed inset-0 z-[10001]" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
+      <div className="fixed inset-0 z-[849]" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.1 }}
-        className="fixed z-[10002] glass-dark rounded-xl border border-white/10 shadow-2xl py-1.5 min-w-[180px] overflow-visible"
+        className="fixed z-[850] glass-dark rounded-xl border border-white/10 shadow-2xl py-1.5 min-w-[180px] overflow-visible"
         style={{ left: x, top: y }}
       >
         {menuItems.map((item, idx) => {
@@ -69,7 +67,7 @@ export function DesktopContextMenu({ x, y, onClose, onAction }: ContextMenuProps
               <button
                 onClick={() => !item.submenu && onAction(item.action!)}
                 className={cn(
-                  "w-full flex items-center justify-between px-3 py-1.5 text-xs transition-colors hover:bg-primary hover:text-white",
+                  "w-full flex items-center justify-between px-3 py-1.5 text-xs transition-colors hover:bg-primary hover:text-white outline-none",
                   item.destructive ? "text-destructive hover:bg-destructive" : "text-white/80"
                 )}
               >
@@ -87,7 +85,7 @@ export function DesktopContextMenu({ x, y, onClose, onAction }: ContextMenuProps
                       <button
                         key={sIdx}
                         onClick={() => onAction(sub.action!, sub.color)}
-                        className="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-white/80 transition-colors hover:bg-primary hover:text-white"
+                        className="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-white/80 transition-colors hover:bg-primary hover:text-white outline-none"
                       >
                         {sub.icon && <sub.icon className="w-3.5 h-3.5" />}
                         {sub.color && <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: `hsl(${sub.color})` }} />}

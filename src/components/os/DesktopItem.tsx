@@ -61,7 +61,7 @@ export function DesktopItem({ item, onRename, onDelete, onPositionChange, onOpen
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.8 }}
-        className="absolute flex flex-col items-center gap-1 group w-20 cursor-default select-none z-10"
+        className="absolute flex flex-col items-center gap-1 group w-20 cursor-default select-none z-[200]"
         style={{ left: item.x, top: item.y }}
         onDoubleClick={onOpen}
         onContextMenu={handleRightClick}
@@ -93,22 +93,22 @@ export function DesktopItem({ item, onRename, onDelete, onPositionChange, onOpen
       <AnimatePresence>
         {isContextMenuOpen && (
           <>
-            <div className="fixed inset-0 z-[10001]" onClick={() => setIsContextMenuOpen(false)} onContextMenu={(e) => { e.preventDefault(); setIsContextMenuOpen(false); }} />
+            <div className="fixed inset-0 z-[849]" onClick={() => setIsContextMenuOpen(false)} onContextMenu={(e) => { e.preventDefault(); setIsContextMenuOpen(false); }} />
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="fixed z-[10002] glass-dark rounded-xl border border-white/10 shadow-2xl py-1 min-w-[140px]"
+              className="fixed z-[850] glass-dark rounded-xl border border-white/10 shadow-2xl py-1 min-w-[140px]"
               style={{ left: menuPos.x, top: menuPos.y }}
             >
-              <button onClick={() => { setIsContextMenuOpen(false); onOpen(); }} className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-white/80 hover:bg-primary hover:text-white transition-colors">
+              <button onClick={() => { setIsContextMenuOpen(false); onOpen(); }} className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-white/80 hover:bg-primary hover:text-white transition-colors outline-none">
                 <ExternalLink className="w-3.5 h-3.5" /> Open
               </button>
-              <button onClick={() => { setIsContextMenuOpen(false); setIsEditing(true); }} className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-white/80 hover:bg-primary hover:text-white transition-colors">
+              <button onClick={() => { setIsContextMenuOpen(false); setIsEditing(true); }} className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-white/80 hover:bg-primary hover:text-white transition-colors outline-none">
                 <Edit2 className="w-3.5 h-3.5" /> Rename
               </button>
               <div className="h-px bg-white/5 my-1" />
-              <button onClick={() => { setIsContextMenuOpen(false); onDelete(item.id); }} className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-destructive hover:bg-destructive hover:text-white transition-colors">
+              <button onClick={() => { setIsContextMenuOpen(false); onDelete(item.id); }} className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-destructive hover:bg-destructive hover:text-white transition-colors outline-none">
                 <Trash2 className="w-3.5 h-3.5" /> Delete
               </button>
             </motion.div>
