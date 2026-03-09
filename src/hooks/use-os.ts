@@ -21,17 +21,23 @@ export function useOS() {
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
       const maxZ = Math.max(0, ...prev.map((w) => w.zIndex));
-      return prev.map((w) => (w.id === id ? { ...w, zIndex: maxZ + 1, isMinimized: false } : w));
+      return prev.map((w) => {
+        if (w.id === id) {
+          return { ...w, zIndex: maxZ + 1, isMinimized: false };
+        }
+        return w;
+      });
     });
     setActiveWindowId(id);
   }, []);
 
   const openApp = useCallback((appId: string, title: string) => {
+    let existingId: string | null = null;
+    
     setOpenWindows((prev) => {
       const existing = prev.find((w) => w.appId === appId);
       if (existing) {
-        // If already open, just focus/restore it
-        focusWindow(existing.id);
+        existingId = existing.id;
         return prev;
       }
 
@@ -48,6 +54,11 @@ export function useOS() {
       setActiveWindowId(newId);
       return [...prev, newWindow];
     });
+
+    if (existingId) {
+      focusWindow(existingId);
+    }
+    
     setIsStartMenuOpen(false);
   }, [focusWindow]);
 

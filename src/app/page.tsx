@@ -45,29 +45,32 @@ export default function OSPage() {
       <Desktop onOpenApp={os.openApp} />
 
       {/* Window Manager Layer */}
-      <AnimatePresence>
-        {os.openWindows.map((win) => {
-          const app = APPLICATIONS.find(a => a.id === win.appId);
-          return (
-            <WindowFrame
-              key={win.id}
-              id={win.id}
-              title={win.title}
-              icon={app?.icon}
-              isActive={os.activeWindowId === win.id}
-              isMinimized={win.isMinimized}
-              isMaximized={win.isMaximized}
-              zIndex={win.zIndex}
-              onFocus={() => os.focusWindow(win.id)}
-              onClose={() => os.closeWindow(win.id)}
-              onMinimize={() => os.minimizeWindow(win.id)}
-              onMaximize={() => os.toggleMaximize(win.id)}
-            >
-              {renderAppContent(win.appId)}
-            </WindowFrame>
-          );
-        })}
-      </AnimatePresence>
+      <div className="absolute inset-0 pointer-events-none">
+        <AnimatePresence>
+          {os.openWindows.map((win) => {
+            const app = APPLICATIONS.find(a => a.id === win.appId);
+            return (
+              <div key={win.id} className="pointer-events-auto">
+                <WindowFrame
+                  id={win.id}
+                  title={win.title}
+                  icon={app?.icon}
+                  isActive={os.activeWindowId === win.id}
+                  isMinimized={win.isMinimized}
+                  isMaximized={win.isMaximized}
+                  zIndex={win.zIndex}
+                  onFocus={() => os.focusWindow(win.id)}
+                  onClose={() => os.closeWindow(win.id)}
+                  onMinimize={() => os.minimizeWindow(win.id)}
+                  onMaximize={() => os.toggleMaximize(win.id)}
+                >
+                  {renderAppContent(win.appId)}
+                </WindowFrame>
+              </div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
 
       {/* UI Overlays */}
       <StartMenu 
