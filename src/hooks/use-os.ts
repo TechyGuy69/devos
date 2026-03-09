@@ -19,12 +19,12 @@ export function useOS() {
   const [activeWindowId, setActiveWindowId] = useState<string | null>(null);
   const [isStartMenuOpen, setIsStartMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [powerState, setPowerState] = useState<PowerState>('booting');
+  const [powerState, setPowerState] = useState<PowerState>('poweredOff');
 
   // Initialize power state based on session
   useEffect(() => {
-    const hasBooted = sessionStorage.getItem('portfolio_booted');
-    if (hasBooted) {
+    const isRunning = sessionStorage.getItem('portfolio_running');
+    if (isRunning === 'true') {
       setPowerState('running');
     }
   }, []);
@@ -96,9 +96,8 @@ export function useOS() {
     setIsStartMenuOpen(false);
     setIsCommandPaletteOpen(false);
     setPowerState('shuttingDown');
-    // We clear windows when shutdown completes or starts
-    setOpenWindows([]);
-    setActiveWindowId(null);
+    sessionStorage.removeItem('portfolio_running');
+    // Clear state after animation completes (handled by setPoweredOff)
   }, []);
 
   const powerOn = useCallback(() => {
@@ -107,10 +106,12 @@ export function useOS() {
 
   const setRunning = useCallback(() => {
     setPowerState('running');
-    sessionStorage.setItem('portfolio_booted', 'true');
+    sessionStorage.setItem('portfolio_running', 'true');
   }, []);
 
   const setPoweredOff = useCallback(() => {
+    setOpenWindows([]);
+    setActiveWindowId(null);
     setPowerState('poweredOff');
   }, []);
 
