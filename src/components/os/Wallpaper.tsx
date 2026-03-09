@@ -1,43 +1,41 @@
 "use client";
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/os-data';
 
 export function Wallpaper() {
+  // Find the wallpaper from our central data store
+  const wallpaper = {
+    imageUrl: "https://i.ibb.co/jkNVw6Y0/windows-dev-home-wallpapers-windows-11-2023-stock-dev-v0-aipwce2ytf6b1.jpg",
+    imageHint: "abstract wallpaper"
+  };
+
   return (
     <div className="fixed inset-0 -z-50 overflow-hidden bg-[#0a0a0c]">
-      {/* Deep Aurora Blobs */}
+      {/* Immersive Background Image */}
       <motion.div 
-        animate={{
-          scale: [1, 1.2, 1],
-          x: [0, 50, 0],
-          y: [0, -30, 0],
-        }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="absolute top-[-20%] left-[-10%] w-[80%] h-[80%] rounded-full bg-primary/20 blur-[120px] opacity-40"
-      />
-      <motion.div 
-        animate={{
-          scale: [1.2, 1, 1.2],
-          x: [0, -40, 0],
-          y: [0, 60, 0],
-        }}
-        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        className="absolute bottom-[-10%] right-[-5%] w-[70%] h-[70%] rounded-full bg-secondary/15 blur-[100px] opacity-30"
-      />
-      <motion.div 
-        animate={{
-          scale: [1, 1.1, 1],
-          opacity: [0.2, 0.4, 0.2],
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[20%] right-[10%] w-[50%] h-[50%] rounded-full bg-purple-500/10 blur-[150px]"
-      />
+        initial={{ opacity: 0, scale: 1.1 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="relative w-full h-full"
+      >
+        <Image
+          src={wallpaper.imageUrl}
+          alt="Desktop Wallpaper"
+          fill
+          priority
+          className="object-cover"
+          data-ai-hint={wallpaper.imageHint}
+        />
+      </motion.div>
       
-      {/* Subtle Grid Overlay */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:60px_60px]" />
+      {/* Subtle Grid Overlay to maintain the tech feel */}
+      <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:100px_100px]" />
       
-      {/* Vignette */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none" />
+      {/* Dynamic Glow Overlays */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+      <div className="absolute inset-0 bg-primary/5 mix-blend-overlay pointer-events-none" />
     </div>
   );
 }
