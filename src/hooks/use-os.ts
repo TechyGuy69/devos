@@ -5,6 +5,16 @@ import { useState, useCallback, useEffect } from 'react';
 
 export type PowerState = 'booting' | 'running' | 'shuttingDown' | 'poweredOff';
 
+export interface FSItem {
+  id: string;
+  name: string;
+  type: 'folder' | 'file';
+  content?: string;
+  parentId: string | 'desktop';
+  x: number;
+  y: number;
+}
+
 export interface WindowInstance {
   id: string;
   appId: string;
@@ -12,14 +22,10 @@ export interface WindowInstance {
   isMinimized: boolean;
   isMaximized: boolean;
   zIndex: number;
-}
-
-export interface DesktopItem {
-  id: string;
-  type: 'folder' | 'file';
-  name: string;
-  x: number;
-  y: number;
+  metadata?: {
+    fileId?: string;
+    folderId?: string;
+  };
 }
 
 export function useOS() {
@@ -29,18 +35,50 @@ export function useOS() {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [powerState, setPowerState] = useState<PowerState>('poweredOff');
   
-  // Desktop & Customization State
-  const [desktopItems, setDesktopItems] = useState<DesktopItem[]>([]);
-  const [accentColor, setAccentColor] = useState('255 91% 65%'); // Default primary #7F55F7
+  // File System State
+  const [fileSystem, setFileSystem] = useState<FSItem[]>([]);
+  const [accentColor, setAccentColor] = useState('255 91% 65%'); 
   const [currentWallpaperId, setCurrentWallpaperId] = useState('desktop-wallpaper');
 
-  // Initialize power state based on session
+  // Initialize and Load Persistence
   useEffect(() => {
     const isRunning = sessionStorage.getItem('portfolio_running');
     if (isRunning === 'true') {
       setPowerState('running');
     }
+
+    const savedFS = localStorage.getItem('devos_fs');
+    if (savedFS) {
+      setFileSystem(JSON.parse(savedFS));
+    } else {
+      // Default items
+      setFileSystem([
+        { id: 'readme', name: 'README.txt', type: 'file', content: 'Welcome to DevOS!\n\nThis is a fully functional file system.\nYou can create folders, edit text files, and everything persists.', parentId: 'desktop', x: 100, y: 100 },
+        { id: 'projects-folder', name: 'My Projects', type: 'folder', parentId: 'desktop', x: 100, y: 200 }
+      ]);
+    }
+
+    const savedAccent = localStorage.getItem('devos_accent');
+    if (savedAccent) setAccentColor(savedAccent);
+
+    const savedWallpaper = localStorage.getItem('devos_wallpaper');
+    if (savedWallpaper) setCurrentWallpaperId(savedWallpaper);
   }, []);
+
+  // Save Persistence
+  useEffect(() => {
+    if (fileSystem.length > 0) {
+      localStorage.setItem('devos_fs', JSON.stringify(fileSystem));
+    }
+  }, [fileSystem]);
+
+  useEffect(() => {
+    localStorage.setItem('devos_accent', accentColor);
+  }, [accentColor]);
+
+  useEffect(() => {
+    localStorage.setItem('devos_wallpaper', currentWallpaperId);
+  }, [currentWallpaperId]);
 
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
@@ -55,11 +93,17 @@ export function useOS() {
     setActiveWindowId(id);
   }, []);
 
-  const openApp = useCallback((appId: string, title: string) => {
+  const openApp = useCallback((appId: string, title: string, metadata?: WindowInstance['metadata']) => {
     let existingId: string | null = null;
     
     setOpenWindows((prev) => {
-      const existing = prev.find((w) => w.appId === appId);
+      // For editors/explorers, we check if the specific file/folder is already open
+      const existing = prev.find((w) => {
+        if (appId === 'editor' && metadata?.fileId) return w.metadata?.fileId === metadata.fileId;
+        if (appId === 'explorer' && metadata?.folderId) return w.metadata?.folderId === metadata.folderId;
+        return w.appId === appId;
+      });
+
       if (existing) {
         existingId = existing.id;
         return prev;
@@ -74,6 +118,7 @@ export function useOS() {
         isMinimized: false,
         isMaximized: false,
         zIndex: maxZ + 1,
+        metadata
       };
       setActiveWindowId(newId);
       return [...prev, newWindow];
@@ -127,28 +172,46 @@ export function useOS() {
     setPowerState('poweredOff');
   }, []);
 
-  // Desktop Actions
-  const addDesktopItem = useCallback((type: 'folder' | 'file', x: number, y: number) => {
-    const newItem: DesktopItem = {
+  // File System Actions
+  const createItem = useCallback((type: 'folder' | 'file', parentId: string | 'desktop', x: number = 100, y: number = 100) => {
+    const newItem: FSItem = {
       id: `item-${Date.now()}`,
       type,
-      name: type === 'folder' ? 'New Folder' : 'New Text File.txt',
+      name: type === 'folder' ? 'New Folder' : 'New File.txt',
+      content: type === 'file' ? '' : undefined,
+      parentId,
       x,
       y
     };
-    setDesktopItems(prev => [...prev, newItem]);
+    setFileSystem(prev => [...prev, newItem]);
+    return newItem;
   }, []);
 
-  const removeDesktopItem = useCallback((id: string) => {
-    setDesktopItems(prev => prev.filter(item => item.id !== id));
+  const deleteItem = useCallback((id: string) => {
+    setFileSystem(prev => {
+      // Recursively delete children if it's a folder
+      const toDelete = new Set([id]);
+      const findChildren = (pid: string) => {
+        prev.filter(i => i.parentId === pid).forEach(child => {
+          toDelete.add(child.id);
+          if (child.type === 'folder') findChildren(child.id);
+        });
+      };
+      findChildren(id);
+      return prev.filter(item => !toDelete.has(item.id));
+    });
   }, []);
 
-  const renameDesktopItem = useCallback((id: string, newName: string) => {
-    setDesktopItems(prev => prev.map(item => item.id === id ? { ...item, name: newName } : item));
+  const renameItem = useCallback((id: string, newName: string) => {
+    setFileSystem(prev => prev.map(item => item.id === id ? { ...item, name: newName } : item));
   }, []);
 
   const updateItemPosition = useCallback((id: string, x: number, y: number) => {
-    setDesktopItems(prev => prev.map(item => item.id === id ? { ...item, x, y } : item));
+    setFileSystem(prev => prev.map(item => item.id === id ? { ...item, x, y } : item));
+  }, []);
+
+  const updateFileContent = useCallback((id: string, content: string) => {
+    setFileSystem(prev => prev.map(item => item.id === id ? { ...item, content } : item));
   }, []);
 
   useEffect(() => {
@@ -181,12 +244,13 @@ export function useOS() {
     powerOn,
     setRunning,
     setPoweredOff,
-    // Desktop stuff
-    desktopItems,
-    addDesktopItem,
-    removeDesktopItem,
-    renameDesktopItem,
+    // File System
+    fileSystem,
+    createItem,
+    deleteItem,
+    renameItem,
     updateItemPosition,
+    updateFileContent,
     accentColor,
     setAccentColor,
     currentWallpaperId,

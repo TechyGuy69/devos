@@ -22,12 +22,14 @@ import { Terminal } from '@/components/apps/Terminal';
 import { Github } from '@/components/apps/Github';
 import { AI } from '@/components/apps/AI';
 import { Contact } from '@/components/apps/Contact';
+import { TextEditor } from '@/components/apps/TextEditor';
+import { FileExplorer } from '@/components/apps/FileExplorer';
 
 export default function OSPage() {
   const os = useOS();
 
-  const renderAppContent = (appId: string) => {
-    switch (appId) {
+  const renderAppContent = (win: any) => {
+    switch (win.appId) {
       case 'about': return <About />;
       case 'projects': return <Projects />;
       case 'skills': return <Skills />;
@@ -35,6 +37,8 @@ export default function OSPage() {
       case 'github': return <Github />;
       case 'ai': return <AI />;
       case 'contact': return <Contact />;
+      case 'editor': return <TextEditor fileId={win.metadata?.fileId} />;
+      case 'explorer': return <FileExplorer folderId={win.metadata?.folderId} />;
       default: return <div className="p-8">Application not found.</div>;
     }
   };
@@ -72,10 +76,10 @@ export default function OSPage() {
             {/* Interactive Layer */}
             <Desktop 
               onOpenApp={os.openApp} 
-              desktopItems={os.desktopItems}
-              addDesktopItem={os.addDesktopItem}
-              removeDesktopItem={os.removeDesktopItem}
-              renameDesktopItem={os.renameDesktopItem}
+              fileSystem={os.fileSystem}
+              createItem={os.createItem}
+              deleteItem={os.deleteItem}
+              renameItem={os.renameItem}
               updateItemPosition={os.updateItemPosition}
               onRefresh={() => console.log('System refreshed')}
               onWallpaperChange={() => {
@@ -107,7 +111,7 @@ export default function OSPage() {
                         onMinimize={() => os.minimizeWindow(win.id)}
                         onMaximize={() => os.toggleMaximize(win.id)}
                       >
-                        {renderAppContent(win.appId)}
+                        {renderAppContent(win)}
                       </WindowFrame>
                     </div>
                   );

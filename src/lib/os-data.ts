@@ -6,7 +6,9 @@ import {
   Terminal as TerminalIcon, 
   Cpu, 
   Mail, 
-  Github 
+  Github,
+  FileText,
+  FolderOpen
 } from 'lucide-react';
 
 export interface AppDefinition {
@@ -25,6 +27,8 @@ export const APPLICATIONS: AppDefinition[] = [
   { id: 'github', name: 'GitHub', icon: Github, color: '#FFFFFF', component: 'Github' },
   { id: 'ai', name: 'AI Assistant', icon: Code2, color: '#A78BFA', component: 'AI' },
   { id: 'contact', name: 'Contact', icon: Mail, color: '#FB923C', component: 'Contact' },
+  { id: 'editor', name: 'Text Editor', icon: FileText, color: '#7F55F7', component: 'TextEditor' },
+  { id: 'explorer', name: 'Explorer', icon: FolderOpen, color: '#84CEFF', component: 'FileExplorer' },
 ];
 
 export const DEVELOPER_CONTEXT = `

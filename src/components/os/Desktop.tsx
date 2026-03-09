@@ -7,14 +7,14 @@ import { APPLICATIONS } from '@/lib/os-data';
 import { DesktopContextMenu } from './DesktopContextMenu';
 import { DesktopItem } from './DesktopItem';
 import { cn } from '@/lib/utils';
+import { FSItem } from '@/hooks/use-os';
 
 interface DesktopProps {
-  onOpenApp: (appId: string, name: string) => void;
-  // Dynamic props from useOS
-  desktopItems: any[];
-  addDesktopItem: (type: 'folder' | 'file', x: number, y: number) => void;
-  removeDesktopItem: (id: string) => void;
-  renameDesktopItem: (id: string, name: string) => void;
+  onOpenApp: (appId: string, name: string, metadata?: any) => void;
+  fileSystem: FSItem[];
+  createItem: (type: 'folder' | 'file', parentId: string, x: number, y: number) => void;
+  deleteItem: (id: string) => void;
+  renameItem: (id: string, name: string) => void;
   updateItemPosition: (id: string, x: number, y: number) => void;
   onRefresh: () => void;
   onWallpaperChange: () => void;
@@ -24,10 +24,10 @@ interface DesktopProps {
 
 export function Desktop({ 
   onOpenApp, 
-  desktopItems,
-  addDesktopItem,
-  removeDesktopItem,
-  renameDesktopItem,
+  fileSystem,
+  createItem,
+  deleteItem,
+  renameItem,
   updateItemPosition,
   onRefresh,
   onWallpaperChange,
@@ -46,10 +46,10 @@ export function Desktop({
     setContextMenu(null);
     switch (action) {
       case 'new-folder':
-        addDesktopItem('folder', contextMenu?.x || 100, contextMenu?.y || 100);
+        createItem('folder', 'desktop', contextMenu?.x || 100, contextMenu?.y || 100);
         break;
       case 'new-file':
-        addDesktopItem('file', contextMenu?.x || 100, contextMenu?.y || 100);
+        createItem('file', 'desktop', contextMenu?.x || 100, contextMenu?.y || 100);
         break;
       case 'refresh':
         setIsRefreshing(true);
@@ -68,14 +68,16 @@ export function Desktop({
     }
   };
 
+  const desktopItems = fileSystem.filter(item => item.parentId === 'desktop');
+
   return (
     <div 
       className="relative w-full h-full overflow-hidden"
       onContextMenu={handleContextMenu}
     >
-      {/* Desktop Grid for Static Apps */}
+      {/* Static App Grid */}
       <div className={cn("desktop-grid transition-opacity duration-300", isRefreshing && "opacity-40 scale-[0.99]")}>
-        {APPLICATIONS.map((app) => {
+        {APPLICATIONS.filter(a => !['editor', 'explorer'].includes(a.id)).map((app) => {
           const Icon = app.icon;
           return (
             <motion.button
@@ -108,9 +110,16 @@ export function Desktop({
           <DesktopItem 
             key={item.id} 
             item={item} 
-            onRename={renameDesktopItem}
-            onDelete={removeDesktopItem}
+            onRename={renameItem}
+            onDelete={deleteItem}
             onPositionChange={updateItemPosition}
+            onOpen={() => {
+              if (item.type === 'folder') {
+                onOpenApp('explorer', item.name, { folderId: item.id });
+              } else {
+                onOpenApp('editor', item.name, { fileId: item.id });
+              }
+            }}
           />
         ))}
       </AnimatePresence>
