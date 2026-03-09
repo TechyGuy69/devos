@@ -21,7 +21,6 @@ export interface AppDefinition {
 
 export const APPLICATIONS: AppDefinition[] = [
   { id: 'about', name: 'About Me', icon: User, color: '#7F55F7', component: 'About' },
-  { id: 'projects', name: 'Projects', icon: Briefcase, color: '#84CEFF', component: 'Projects' },
   { id: 'skills', name: 'Skills', icon: Cpu, color: '#F75590', component: 'Skills' },
   { id: 'terminal', name: 'Terminal', icon: TerminalIcon, color: '#4ADE80', component: 'Terminal' },
   { id: 'github', name: 'GitHub', icon: Github, color: '#FFFFFF', component: 'Github' },

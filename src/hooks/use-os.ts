@@ -49,9 +49,17 @@ export function useOS() {
 
     const savedFS = localStorage.getItem('devos_fs');
     if (savedFS) {
-      setFileSystem(JSON.parse(savedFS));
+      const parsed = JSON.parse(savedFS);
+      // Clean up any unwanted legacy items if they persist in localStorage
+      const filtered = parsed.filter((item: FSItem) => 
+        item.name !== 'README.txt' && 
+        item.name !== 'My Projects' &&
+        item.name !== 'readme.text' &&
+        item.name !== 'my project'
+      );
+      setFileSystem(filtered);
     } else {
-      // Default items: Start with an empty desktop as requested
+      // Default items: Start with a truly empty desktop
       setFileSystem([]);
     }
 
@@ -92,7 +100,6 @@ export function useOS() {
     let existingId: string | null = null;
     
     setOpenWindows((prev) => {
-      // For editors/explorers, we check if the specific file/folder is already open
       const existing = prev.find((w) => {
         if (appId === 'editor' && metadata?.fileId) return w.metadata?.fileId === metadata.fileId;
         if (appId === 'explorer' && metadata?.folderId) return w.metadata?.folderId === metadata.folderId;
@@ -184,7 +191,6 @@ export function useOS() {
 
   const deleteItem = useCallback((id: string) => {
     setFileSystem(prev => {
-      // Recursively delete children if it's a folder
       const toDelete = new Set([id]);
       const findChildren = (pid: string) => {
         prev.filter(i => i.parentId === pid).forEach(child => {
