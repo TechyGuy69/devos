@@ -1,12 +1,12 @@
-
 "use client";
 
 import { useOS } from '@/hooks/use-os';
 import { Desktop } from '@/components/os/Desktop';
-import { Taskbar } from '@/components/os/Taskbar';
+import { Dock } from '@/components/os/Dock';
 import { WindowFrame } from '@/components/os/WindowFrame';
 import { StartMenu } from '@/components/os/StartMenu';
 import { CommandPalette } from '@/components/os/CommandPalette';
+import { Wallpaper } from '@/components/os/Wallpaper';
 import { AnimatePresence } from 'framer-motion';
 import { APPLICATIONS } from '@/lib/os-data';
 
@@ -36,7 +36,10 @@ export default function OSPage() {
   };
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden bg-background">
+    <main className="relative w-screen h-screen overflow-hidden bg-background font-body">
+      {/* Immersive Background */}
+      <Wallpaper />
+
       {/* Desktop Layer */}
       <Desktop onOpenApp={os.openApp} />
 
@@ -63,25 +66,25 @@ export default function OSPage() {
         })}
       </AnimatePresence>
 
-      {/* Start Menu Overlay */}
+      {/* Overlay Components */}
       <StartMenu 
         isOpen={os.isStartMenuOpen} 
         onClose={() => os.setIsStartMenuOpen(false)} 
         onOpenApp={os.openApp}
       />
 
-      {/* Command Palette Overlay */}
       <CommandPalette 
         isOpen={os.isCommandPaletteOpen} 
         onClose={() => os.setIsCommandPaletteOpen(false)} 
         onOpenApp={os.openApp} 
       />
 
-      {/* UI Overlay (Taskbar) */}
-      <Taskbar 
+      {/* Modern Floating Dock */}
+      <Dock 
         openWindows={os.openWindows} 
         activeWindowId={os.activeWindowId}
         onFocus={os.focusWindow}
+        onOpenApp={os.openApp}
         onStartToggle={() => os.setIsStartMenuOpen(!os.isStartMenuOpen)}
         onSearchToggle={() => os.setIsCommandPaletteOpen(true)}
       />

@@ -1,30 +1,29 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 255 10% 11%; /* #1C1A20 */
+    --background: 255 10% 8%; /* Darker base #16141a */
     --foreground: 0 0% 98%;
-    --card: 255 10% 13%;
+    --card: 255 10% 10%;
     --card-foreground: 0 0% 98%;
-    --popover: 255 10% 11%;
+    --popover: 255 10% 8%;
     --popover-foreground: 0 0% 98%;
     --primary: 255 91% 65%; /* #7F55F7 */
     --primary-foreground: 0 0% 100%;
     --secondary: 204 100% 76%; /* #84CEFF */
     --secondary-foreground: 255 10% 11%;
-    --muted: 255 10% 20%;
+    --muted: 255 10% 15%;
     --muted-foreground: 0 0% 63.9%;
     --accent: 204 100% 76%;
     --accent-foreground: 255 10% 11%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 255 10% 25%;
-    --input: 255 10% 25%;
+    --border: 255 10% 20%;
+    --input: 255 10% 20%;
     --ring: 255 91% 65%;
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 }
 
@@ -33,51 +32,62 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground overflow-hidden h-screen font-body select-none;
-    background-attachment: fixed;
+    @apply bg-background text-foreground overflow-hidden h-screen font-body select-none antialiased;
   }
 }
 
+/* Glassmorphism Variants */
 .glass {
-  @apply bg-background/40 backdrop-blur-xl border border-white/10;
+  @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-2xl;
 }
 
 .glass-dark {
-  @apply bg-black/60 backdrop-blur-2xl border border-white/5 shadow-2xl;
+  @apply bg-black/40 backdrop-blur-3xl border border-white/10 shadow-2xl;
+}
+
+.glass-dock {
+  @apply bg-white/[0.05] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
 }
 
 .neon-glow {
-  box-shadow: 0 0 15px -2px hsl(var(--primary) / 0.5);
+  box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.4);
 }
 
 .neon-border {
-  border: 1px solid hsl(var(--primary) / 0.3);
+  border: 1px solid hsl(var(--primary) / 0.2);
 }
 
-.cyber-gradient {
-  background: radial-gradient(circle at top right, rgba(127, 85, 247, 0.15), transparent),
-              radial-gradient(circle at bottom left, rgba(132, 206, 255, 0.1), transparent),
-              hsl(var(--background));
+/* Aurora Animation */
+@keyframes aurora {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(2%, 2%) scale(1.1); }
+  66% { transform: translate(-2%, 1%) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
 }
 
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+.animate-aurora {
+  animation: aurora 20s ease-in-out infinite alternate;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Hide scrollbars for OS feel */
+/* Custom Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 ::-webkit-scrollbar-track {
   @apply bg-transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-primary/20 rounded-full hover:bg-primary/40 transition-colors;
+  @apply bg-primary/30 rounded-full hover:bg-primary/50 transition-colors;
+}
+
+/* Desktop Icon Layout Grid */
+.desktop-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(auto-fill, 90px);
+  grid-template-rows: repeat(auto-fill, 100px);
+  gap: 16px;
+  height: 100%;
+  padding: 24px;
 }

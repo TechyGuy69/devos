@@ -1,7 +1,6 @@
-
 "use client";
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { X, Minus, Square, Maximize2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ReactNode, useState } from 'react';
@@ -36,57 +35,61 @@ export function WindowFrame({
 
   return (
     <motion.div
-      initial={{ scale: 0.9, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      exit={{ scale: 0.9, opacity: 0 }}
+      initial={{ scale: 0.95, opacity: 0, y: 20 }}
+      animate={{ scale: 1, opacity: 1, y: 0 }}
+      exit={{ scale: 0.95, opacity: 0, y: 20 }}
+      transition={{ type: "spring", damping: 25, stiffness: 300 }}
       drag={!isMaximized}
       dragMomentum={false}
       onMouseDown={onFocus}
       style={{ zIndex }}
       className={cn(
-        "fixed transition-shadow duration-200",
+        "fixed flex flex-col overflow-hidden glass-dark transition-shadow duration-300",
         isMaximized 
-          ? "inset-0 m-0 rounded-none w-full h-[calc(100vh-48px)]" 
-          : "top-[15%] left-[20%] w-[800px] h-[500px] rounded-xl overflow-hidden glass-dark neon-border",
-        isActive ? "shadow-2xl ring-1 ring-primary/30" : "opacity-90 shadow-lg grayscale-[0.2]"
+          ? "inset-0 m-0 rounded-none w-full h-[calc(100vh-80px)]" 
+          : "top-[10%] left-[15%] w-[850px] h-[550px] rounded-[1.2rem] neon-border",
+        isActive 
+          ? "shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-primary/30 z-50" 
+          : "opacity-95 shadow-xl grayscale-[0.1]"
       )}
     >
       {/* Title Bar */}
       <div 
-        className="h-10 flex items-center justify-between px-4 bg-white/5 border-b border-white/10 cursor-default select-none"
+        className="h-11 flex items-center justify-between px-5 bg-white/[0.03] border-b border-white/[0.08] cursor-default select-none shrink-0"
         onDoubleClick={() => setIsMaximized(!isMaximized)}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           {Icon && <Icon className="w-4 h-4 text-primary" />}
-          <span className="text-sm font-headline tracking-tight text-white/80">{title}</span>
+          <span className="text-[13px] font-headline font-bold tracking-tight text-white/70 uppercase">
+            {title}
+          </span>
         </div>
         
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button 
             onClick={(e) => { e.stopPropagation(); onMinimize(); }}
-            className="p-1.5 rounded-md hover:bg-white/10 transition-colors"
-          >
-            <Minus className="w-3.5 h-3.5" />
-          </button>
+            className="w-3 h-3 rounded-full bg-yellow-500/30 hover:bg-yellow-500/80 transition-colors border border-yellow-500/20"
+          />
           <button 
             onClick={(e) => { e.stopPropagation(); setIsMaximized(!isMaximized); }}
-            className="p-1.5 rounded-md hover:bg-white/10 transition-colors"
-          >
-            {isMaximized ? <Square className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-          </button>
+            className="w-3 h-3 rounded-full bg-green-500/30 hover:bg-green-500/80 transition-colors border border-green-500/20"
+          />
           <button 
             onClick={(e) => { e.stopPropagation(); onClose(); }}
-            className="p-1.5 rounded-md hover:bg-destructive/80 transition-colors"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
+            className="w-3 h-3 rounded-full bg-destructive/30 hover:bg-destructive/80 transition-colors border border-destructive/20"
+          />
         </div>
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 overflow-auto h-[calc(100%-40px)] bg-black/40">
+      <div className="flex-1 overflow-auto bg-black/30 backdrop-blur-md">
         {children}
       </div>
+
+      {/* Resize Handle (only visible when not maximized) */}
+      {!isMaximized && (
+        <div className="absolute bottom-0 right-0 w-4 h-4 cursor-nwse-resize" />
+      )}
     </motion.div>
   );
 }

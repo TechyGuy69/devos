@@ -1,9 +1,7 @@
-
 "use client";
 
 import { motion } from 'framer-motion';
 import { APPLICATIONS } from '@/lib/os-data';
-import { cn } from '@/lib/utils';
 
 interface DesktopProps {
   onOpenApp: (appId: string, name: string) => void;
@@ -11,32 +9,29 @@ interface DesktopProps {
 
 export function Desktop({ onOpenApp }: DesktopProps) {
   return (
-    <div className="relative w-full h-[calc(100vh-48px)] p-6 overflow-hidden">
-      {/* Animated Cyber Background */}
-      <div className="absolute inset-0 cyber-gradient -z-10 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] animate-pulse delay-700" />
-      </div>
-
-      {/* Grid of Icons */}
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] grid-rows-[repeat(auto-fill,minmax(100px,1fr))] gap-4 auto-rows-max h-full content-start">
+    <div className="relative w-full h-full">
+      {/* Desktop Grid Layout (Vertical column orientation) */}
+      <div className="desktop-grid">
         {APPLICATIONS.map((app) => {
           const Icon = app.icon;
           return (
             <motion.button
-              whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.05)' }}
-              whileTap={{ scale: 0.95 }}
               key={app.id}
               onClick={() => onOpenApp(app.id, app.name)}
-              className="flex flex-col items-center justify-center gap-2 p-2 rounded-xl transition-colors group outline-none focus:ring-2 focus:ring-primary/40"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
+              className="flex flex-col items-center justify-start gap-2 group outline-none"
             >
               <div 
-                className="w-14 h-14 rounded-2xl glass flex items-center justify-center shadow-lg group-hover:neon-glow transition-shadow"
+                className="w-16 h-16 rounded-2xl glass flex items-center justify-center transition-all duration-300 group-hover:neon-glow group-hover:bg-white/[0.08]"
                 style={{ borderColor: `${app.color}33` }}
               >
-                <Icon className="w-7 h-7" style={{ color: app.color }} />
+                <Icon 
+                  className="w-8 h-8 transition-transform group-hover:scale-110" 
+                  style={{ color: app.color }} 
+                />
               </div>
-              <span className="text-xs font-headline font-medium text-white/90 text-center drop-shadow-md">
+              <span className="text-[11px] font-medium text-white/90 text-center drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] px-1 line-clamp-2 max-w-[80px]">
                 {app.name}
               </span>
             </motion.button>
