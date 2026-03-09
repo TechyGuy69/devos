@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { LayoutGrid, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { WindowInstance } from '@/hooks/use-os';
+import { WindowInstance, useOS } from '@/hooks/use-os';
 import { APPLICATIONS } from '@/lib/os-data';
 
 interface DockProps {

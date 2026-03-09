@@ -48,7 +48,7 @@ interface OSContextType {
   setPoweredOff: () => void;
   isSystemInitialized: boolean;
   fileSystem: FSItem[];
-  createItem: (type: 'folder' | 'file', parentId: string, x?: number, y?: number) => void;
+  createItem: (type: 'folder' | 'file', parentId: string, x?: number, y?: number) => FSItem;
   deleteItem: (id: string) => void;
   renameItem: (id: string, name: string) => void;
   updateItemPosition: (id: string, x: number, y: number) => void;
@@ -145,6 +145,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
 
     if (existingId) focusWindow(existingId);
     setIsStartMenuOpen(false);
+    setIsCommandPaletteOpen(false);
   }, [focusWindow]);
 
   const closeWindow = useCallback((id: string) => {
@@ -191,6 +192,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
       parentId, x, y
     };
     setFileSystem(prev => [...prev, newItem]);
+    return newItem;
   }, []);
 
   const deleteItem = useCallback((id: string) => {
@@ -214,6 +216,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         if (powerState === 'running') {
           e.preventDefault();
+          setIsStartMenuOpen(false);
           setIsCommandPaletteOpen(prev => !prev);
         }
       }
