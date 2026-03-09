@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 
 export type PowerState = 'booting' | 'running' | 'shuttingDown' | 'poweredOff';
 
@@ -36,47 +36,47 @@ export function useOS() {
   const [powerState, setPowerState] = useState<PowerState>('poweredOff');
   const [isSystemInitialized, setIsSystemInitialized] = useState(false);
   
-  // File System State
   const [fileSystem, setFileSystem] = useState<FSItem[]>([]);
   const [accentColor, setAccentColor] = useState('255 91% 65%'); 
   const [currentWallpaperId, setCurrentWallpaperId] = useState('desktop-wallpaper');
 
   // Initialize and Load Persistence
   useEffect(() => {
-    if (isSystemInitialized) return;
-    
-    // Check if system was already running in this session
-    const isRunning = sessionStorage.getItem('portfolio_running');
-    if (isRunning === 'true') {
-      setPowerState('running');
-    }
+    if (typeof window === 'undefined') return;
 
-    // Load File System
-    const savedFS = localStorage.getItem('devos_fs');
-    if (savedFS) {
-      try {
-        const parsed = JSON.parse(savedFS);
-        // Ensure clean slate as requested (filter legacy items if any)
-        const filtered = parsed.filter((item: FSItem) => 
-          item.name !== 'README.txt' && 
-          item.name !== 'My Projects' &&
-          item.name !== 'readme.text' &&
-          item.name !== 'my project'
-        );
-        setFileSystem(filtered);
-      } catch (e) {
-        setFileSystem([]);
+    const init = () => {
+      // Check if system was already running in this session
+      const isRunning = sessionStorage.getItem('portfolio_running');
+      if (isRunning === 'true') {
+        setPowerState('running');
       }
-    }
 
-    const savedAccent = localStorage.getItem('devos_accent');
-    if (savedAccent) setAccentColor(savedAccent);
+      // Load File System
+      const savedFS = localStorage.getItem('devos_fs');
+      if (savedFS) {
+        try {
+          const parsed = JSON.parse(savedFS);
+          // Explicitly filter out legacy items
+          const cleaned = parsed.filter((item: FSItem) => 
+            !['README.txt', 'My Projects', 'readme.text', 'my project'].includes(item.name.toLowerCase())
+          );
+          setFileSystem(cleaned);
+        } catch (e) {
+          setFileSystem([]);
+        }
+      }
 
-    const savedWallpaper = localStorage.getItem('devos_wallpaper');
-    if (savedWallpaper) setCurrentWallpaperId(savedWallpaper);
-    
-    setIsSystemInitialized(true);
-  }, [isSystemInitialized]);
+      const savedAccent = localStorage.getItem('devos_accent');
+      if (savedAccent) setAccentColor(savedAccent);
+
+      const savedWallpaper = localStorage.getItem('devos_wallpaper');
+      if (savedWallpaper) setCurrentWallpaperId(savedWallpaper);
+      
+      setIsSystemInitialized(true);
+    };
+
+    init();
+  }, []);
 
   // Save Persistence
   useEffect(() => {
@@ -188,7 +188,6 @@ export function useOS() {
     setPowerState('poweredOff');
   }, []);
 
-  // File System Actions
   const createItem = useCallback((type: 'folder' | 'file', parentId: string | 'desktop', x: number = 100, y: number = 100) => {
     const newItem: FSItem = {
       id: `item-${Date.now()}`,
@@ -260,7 +259,6 @@ export function useOS() {
     setRunning,
     setPoweredOff,
     isSystemInitialized,
-    // File System
     fileSystem,
     createItem,
     deleteItem,

@@ -49,15 +49,18 @@ export default function OSPage() {
   return (
     <main 
       className="relative w-screen h-screen overflow-hidden font-body bg-black"
+      style={{ '--primary': os.accentColor } as React.CSSProperties}
     >
-      {/* CSS Variable Injector to avoid full re-renders of the main tag */}
-      <style jsx global>{`
-        :root {
-          --primary: ${os.accentColor};
-        }
-      `}</style>
+      {/* Persistent Wallpaper Layer (Visible when not powered off) */}
+      {os.powerState !== 'poweredOff' && (
+        <Wallpaper wallpaperId={os.currentWallpaperId} />
+      )}
 
-      <AnimatePresence mode="sync">
+      <AnimatePresence mode="wait">
+        {os.powerState === 'poweredOff' && (
+          <PowerOffScreen key="power-off" onPowerOn={os.powerOn} />
+        )}
+
         {os.powerState === 'booting' && (
           <BootScreen key="boot" onComplete={os.setRunning} />
         )}
@@ -66,23 +69,16 @@ export default function OSPage() {
           <ShutdownScreen key="shutdown" onComplete={os.setPoweredOff} />
         )}
 
-        {os.powerState === 'poweredOff' && (
-          <PowerOffScreen key="power-off" onPowerOn={os.powerOn} />
-        )}
-
         {os.powerState === 'running' && (
           <motion.div 
             key="os-ui"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             className="absolute inset-0 w-full h-full"
           >
-            {/* Background Layer */}
-            <Wallpaper wallpaperId={os.currentWallpaperId} />
-
-            {/* Interactive Layer */}
+            {/* Interactive Desktop Layer */}
             <Desktop 
               onOpenApp={os.openApp} 
               fileSystem={os.fileSystem}
@@ -101,7 +97,7 @@ export default function OSPage() {
             />
 
             {/* Window Manager Layer */}
-            <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute inset-0 pointer-events-none z-50">
               <AnimatePresence>
                 {os.openWindows.map((win) => {
                   const app = APPLICATIONS.find(a => a.id === win.appId);
