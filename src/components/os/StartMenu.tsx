@@ -9,9 +9,10 @@ interface StartMenuProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenApp: (id: string, name: string) => void;
+  onShutdown: () => void;
 }
 
-export function StartMenu({ isOpen, onClose, onOpenApp }: StartMenuProps) {
+export function StartMenu({ isOpen, onClose, onOpenApp, onShutdown }: StartMenuProps) {
   if (!isOpen) return null;
 
   return (
@@ -59,7 +60,10 @@ export function StartMenu({ isOpen, onClose, onOpenApp }: StartMenuProps) {
               <Settings className="w-4 h-4 text-white/40" />
             </button>
           </div>
-          <button className="p-2 hover:bg-destructive/20 rounded-lg transition-colors flex items-center gap-2">
+          <button 
+            onClick={onShutdown}
+            className="p-2 hover:bg-destructive/20 rounded-lg transition-colors flex items-center gap-2"
+          >
             <span className="text-[10px] font-bold text-destructive uppercase tracking-widest">Shutdown</span>
             <Power className="w-4 h-4 text-destructive" />
           </button>

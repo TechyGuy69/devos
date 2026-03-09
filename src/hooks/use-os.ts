@@ -3,6 +3,8 @@
 
 import { useState, useCallback, useEffect } from 'react';
 
+export type PowerState = 'booting' | 'running' | 'shuttingDown' | 'poweredOff';
+
 export interface WindowInstance {
   id: string;
   appId: string;
@@ -17,6 +19,15 @@ export function useOS() {
   const [activeWindowId, setActiveWindowId] = useState<string | null>(null);
   const [isStartMenuOpen, setIsStartMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [powerState, setPowerState] = useState<PowerState>('booting');
+
+  // Initialize power state based on session
+  useEffect(() => {
+    const hasBooted = sessionStorage.getItem('portfolio_booted');
+    if (hasBooted) {
+      setPowerState('running');
+    }
+  }, []);
 
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
@@ -81,16 +92,40 @@ export function useOS() {
     focusWindow(id);
   }, [focusWindow]);
 
+  const shutdown = useCallback(() => {
+    setIsStartMenuOpen(false);
+    setIsCommandPaletteOpen(false);
+    setPowerState('shuttingDown');
+    // We clear windows when shutdown completes or starts
+    setOpenWindows([]);
+    setActiveWindowId(null);
+  }, []);
+
+  const powerOn = useCallback(() => {
+    setPowerState('booting');
+  }, []);
+
+  const setRunning = useCallback(() => {
+    setPowerState('running');
+    sessionStorage.setItem('portfolio_booted', 'true');
+  }, []);
+
+  const setPoweredOff = useCallback(() => {
+    setPowerState('poweredOff');
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
-        setIsCommandPaletteOpen(prev => !prev);
+        if (powerState === 'running') {
+          setIsCommandPaletteOpen(prev => !prev);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [powerState]);
 
   return {
     openWindows,
@@ -103,6 +138,11 @@ export function useOS() {
     isStartMenuOpen,
     setIsStartMenuOpen,
     isCommandPaletteOpen,
-    setIsCommandPaletteOpen
+    setIsCommandPaletteOpen,
+    powerState,
+    shutdown,
+    powerOn,
+    setRunning,
+    setPoweredOff
   };
 }

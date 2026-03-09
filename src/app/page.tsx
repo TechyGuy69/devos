@@ -1,6 +1,6 @@
+
 "use client";
 
-import { useState, useEffect } from 'react';
 import { useOS } from '@/hooks/use-os';
 import { Desktop } from '@/components/os/Desktop';
 import { Dock } from '@/components/os/Dock';
@@ -9,10 +9,12 @@ import { StartMenu } from '@/components/os/StartMenu';
 import { CommandPalette } from '@/components/os/CommandPalette';
 import { Wallpaper } from '@/components/os/Wallpaper';
 import { BootScreen } from '@/components/os/BootScreen';
+import { ShutdownScreen } from '@/components/os/ShutdownScreen';
+import { PowerOffScreen } from '@/components/os/PowerOffScreen';
 import { AnimatePresence, motion } from 'framer-motion';
 import { APPLICATIONS } from '@/lib/os-data';
 
-// App dynamic imports
+// App components
 import { About } from '@/components/apps/About';
 import { Projects } from '@/components/apps/Projects';
 import { Skills } from '@/components/apps/Skills';
@@ -23,19 +25,6 @@ import { Contact } from '@/components/apps/Contact';
 
 export default function OSPage() {
   const os = useOS();
-  const [isBooting, setIsBooting] = useState(true);
-
-  useEffect(() => {
-    const hasBooted = sessionStorage.getItem('portfolio_booted');
-    if (hasBooted) {
-      setIsBooting(false);
-    }
-  }, []);
-
-  const handleBootComplete = () => {
-    setIsBooting(false);
-    sessionStorage.setItem('portfolio_booted', 'true');
-  };
 
   const renderAppContent = (appId: string) => {
     switch (appId) {
@@ -53,13 +42,24 @@ export default function OSPage() {
   return (
     <main className="relative w-screen h-screen overflow-hidden font-body bg-black">
       <AnimatePresence mode="wait">
-        {isBooting ? (
-          <BootScreen key="boot" onComplete={handleBootComplete} />
-        ) : (
+        {os.powerState === 'booting' && (
+          <BootScreen key="boot" onComplete={os.setRunning} />
+        )}
+
+        {os.powerState === 'shuttingDown' && (
+          <ShutdownScreen key="shutdown" onComplete={os.setPoweredOff} />
+        )}
+
+        {os.powerState === 'poweredOff' && (
+          <PowerOffScreen key="power-off" onPowerOn={os.powerOn} />
+        )}
+
+        {os.powerState === 'running' && (
           <motion.div 
             key="os-ui"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
             className="relative w-full h-full"
           >
@@ -102,6 +102,7 @@ export default function OSPage() {
               isOpen={os.isStartMenuOpen} 
               onClose={() => os.setIsStartMenuOpen(false)} 
               onOpenApp={os.openApp}
+              onShutdown={os.shutdown}
             />
 
             <CommandPalette 
