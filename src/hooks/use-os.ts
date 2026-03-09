@@ -14,12 +14,25 @@ export interface WindowInstance {
   zIndex: number;
 }
 
+export interface DesktopItem {
+  id: string;
+  type: 'folder' | 'file';
+  name: string;
+  x: number;
+  y: number;
+}
+
 export function useOS() {
   const [openWindows, setOpenWindows] = useState<WindowInstance[]>([]);
   const [activeWindowId, setActiveWindowId] = useState<string | null>(null);
   const [isStartMenuOpen, setIsStartMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [powerState, setPowerState] = useState<PowerState>('poweredOff');
+  
+  // Desktop & Customization State
+  const [desktopItems, setDesktopItems] = useState<DesktopItem[]>([]);
+  const [accentColor, setAccentColor] = useState('255 91% 65%'); // Default primary #7F55F7
+  const [currentWallpaperId, setCurrentWallpaperId] = useState('desktop-wallpaper');
 
   // Initialize power state based on session
   useEffect(() => {
@@ -97,7 +110,6 @@ export function useOS() {
     setIsCommandPaletteOpen(false);
     setPowerState('shuttingDown');
     sessionStorage.removeItem('portfolio_running');
-    // Clear state after animation completes (handled by setPoweredOff)
   }, []);
 
   const powerOn = useCallback(() => {
@@ -113,6 +125,30 @@ export function useOS() {
     setOpenWindows([]);
     setActiveWindowId(null);
     setPowerState('poweredOff');
+  }, []);
+
+  // Desktop Actions
+  const addDesktopItem = useCallback((type: 'folder' | 'file', x: number, y: number) => {
+    const newItem: DesktopItem = {
+      id: `item-${Date.now()}`,
+      type,
+      name: type === 'folder' ? 'New Folder' : 'New Text File.txt',
+      x,
+      y
+    };
+    setDesktopItems(prev => [...prev, newItem]);
+  }, []);
+
+  const removeDesktopItem = useCallback((id: string) => {
+    setDesktopItems(prev => prev.filter(item => item.id !== id));
+  }, []);
+
+  const renameDesktopItem = useCallback((id: string, newName: string) => {
+    setDesktopItems(prev => prev.map(item => item.id === id ? { ...item, name: newName } : item));
+  }, []);
+
+  const updateItemPosition = useCallback((id: string, x: number, y: number) => {
+    setDesktopItems(prev => prev.map(item => item.id === id ? { ...item, x, y } : item));
   }, []);
 
   useEffect(() => {
@@ -144,6 +180,16 @@ export function useOS() {
     shutdown,
     powerOn,
     setRunning,
-    setPoweredOff
+    setPoweredOff,
+    // Desktop stuff
+    desktopItems,
+    addDesktopItem,
+    removeDesktopItem,
+    renameDesktopItem,
+    updateItemPosition,
+    accentColor,
+    setAccentColor,
+    currentWallpaperId,
+    setCurrentWallpaperId
   };
 }

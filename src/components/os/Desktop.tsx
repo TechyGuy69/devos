@@ -1,17 +1,80 @@
+
 "use client";
 
-import { motion } from 'framer-motion';
+import { useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { APPLICATIONS } from '@/lib/os-data';
+import { DesktopContextMenu } from './DesktopContextMenu';
+import { DesktopItem } from './DesktopItem';
+import { cn } from '@/lib/utils';
 
 interface DesktopProps {
   onOpenApp: (appId: string, name: string) => void;
+  // Dynamic props from useOS
+  desktopItems: any[];
+  addDesktopItem: (type: 'folder' | 'file', x: number, y: number) => void;
+  removeDesktopItem: (id: string) => void;
+  renameDesktopItem: (id: string, name: string) => void;
+  updateItemPosition: (id: string, x: number, y: number) => void;
+  onRefresh: () => void;
+  onWallpaperChange: () => void;
+  onAccentChange: (color: string) => void;
+  onShutdown: () => void;
 }
 
-export function Desktop({ onOpenApp }: DesktopProps) {
+export function Desktop({ 
+  onOpenApp, 
+  desktopItems,
+  addDesktopItem,
+  removeDesktopItem,
+  renameDesktopItem,
+  updateItemPosition,
+  onRefresh,
+  onWallpaperChange,
+  onAccentChange,
+  onShutdown
+}: DesktopProps) {
+  const [contextMenu, setContextMenu] = useState<{ x: number, y: number } | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setContextMenu({ x: e.clientX, y: e.clientY });
+  };
+
+  const handleAction = (action: string, payload?: any) => {
+    setContextMenu(null);
+    switch (action) {
+      case 'new-folder':
+        addDesktopItem('folder', contextMenu?.x || 100, contextMenu?.y || 100);
+        break;
+      case 'new-file':
+        addDesktopItem('file', contextMenu?.x || 100, contextMenu?.y || 100);
+        break;
+      case 'refresh':
+        setIsRefreshing(true);
+        setTimeout(() => setIsRefreshing(false), 500);
+        onRefresh();
+        break;
+      case 'change-wallpaper':
+        onWallpaperChange();
+        break;
+      case 'set-color':
+        onAccentChange(payload);
+        break;
+      case 'shutdown':
+        onShutdown();
+        break;
+    }
+  };
+
   return (
-    <div className="relative w-full h-full">
-      {/* Desktop Grid Layout (Vertical column orientation) */}
-      <div className="desktop-grid">
+    <div 
+      className="relative w-full h-full overflow-hidden"
+      onContextMenu={handleContextMenu}
+    >
+      {/* Desktop Grid for Static Apps */}
+      <div className={cn("desktop-grid transition-opacity duration-300", isRefreshing && "opacity-40 scale-[0.99]")}>
         {APPLICATIONS.map((app) => {
           const Icon = app.icon;
           return (
@@ -38,6 +101,31 @@ export function Desktop({ onOpenApp }: DesktopProps) {
           );
         })}
       </div>
+
+      {/* Dynamic File System Items */}
+      <AnimatePresence>
+        {desktopItems.map(item => (
+          <DesktopItem 
+            key={item.id} 
+            item={item} 
+            onRename={renameDesktopItem}
+            onDelete={removeDesktopItem}
+            onPositionChange={updateItemPosition}
+          />
+        ))}
+      </AnimatePresence>
+
+      {/* Context Menu */}
+      <AnimatePresence>
+        {contextMenu && (
+          <DesktopContextMenu 
+            x={contextMenu.x} 
+            y={contextMenu.y} 
+            onClose={() => setContextMenu(null)}
+            onAction={handleAction}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

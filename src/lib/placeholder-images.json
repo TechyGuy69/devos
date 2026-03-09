@@ -5,6 +5,24 @@
       "description": "Windows Dev Home Wave Wallpaper",
       "imageUrl": "https://i.ibb.co/jkNVw6Y0/windows-dev-home-wallpapers-windows-11-2023-stock-dev-v0-aipwce2ytf6b1.jpg",
       "imageHint": "abstract wallpaper"
+    },
+    {
+      "id": "cyber-grid",
+      "description": "Cyber Grid Wallpaper",
+      "imageUrl": "https://picsum.photos/seed/cyber/1920/1080",
+      "imageHint": "cyberpunk grid"
+    },
+    {
+      "id": "ai-network",
+      "description": "AI Network Wallpaper",
+      "imageUrl": "https://picsum.photos/seed/ai/1920/1080",
+      "imageHint": "neural network"
+    },
+    {
+      "id": "hacker-green",
+      "description": "Hacker Green Wallpaper",
+      "imageUrl": "https://picsum.photos/seed/matrix/1920/1080",
+      "imageHint": "matrix code"
     }
   ]
 }

@@ -40,7 +40,10 @@ export default function OSPage() {
   };
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden font-body bg-black">
+    <main 
+      className="relative w-screen h-screen overflow-hidden font-body bg-black"
+      style={{ '--primary': os.accentColor } as any}
+    >
       <AnimatePresence mode="wait">
         {os.powerState === 'booting' && (
           <BootScreen key="boot" onComplete={os.setRunning} />
@@ -64,10 +67,25 @@ export default function OSPage() {
             className="relative w-full h-full"
           >
             {/* Background Layer */}
-            <Wallpaper />
+            <Wallpaper wallpaperId={os.currentWallpaperId} />
 
             {/* Interactive Layer */}
-            <Desktop onOpenApp={os.openApp} />
+            <Desktop 
+              onOpenApp={os.openApp} 
+              desktopItems={os.desktopItems}
+              addDesktopItem={os.addDesktopItem}
+              removeDesktopItem={os.removeDesktopItem}
+              renameDesktopItem={os.renameDesktopItem}
+              updateItemPosition={os.updateItemPosition}
+              onRefresh={() => console.log('System refreshed')}
+              onWallpaperChange={() => {
+                const wallpapers = ['desktop-wallpaper', 'cyber-grid', 'ai-network', 'hacker-green'];
+                const nextIdx = (wallpapers.indexOf(os.currentWallpaperId) + 1) % wallpapers.length;
+                os.setCurrentWallpaperId(wallpapers[nextIdx]);
+              }}
+              onAccentChange={os.setAccentColor}
+              onShutdown={os.shutdown}
+            />
 
             {/* Window Manager Layer */}
             <div className="absolute inset-0 pointer-events-none">
