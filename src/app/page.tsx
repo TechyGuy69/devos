@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useOS } from '@/hooks/use-os';
@@ -43,7 +44,6 @@ export default function OSPage() {
     }
   };
 
-  // Wait for initial system check to finish before rendering state-dependent UI
   if (!os.isSystemInitialized) return <div className="w-screen h-screen bg-black" />;
 
   return (
@@ -51,10 +51,12 @@ export default function OSPage() {
       className="relative w-screen h-screen overflow-hidden font-body bg-black"
       style={{ '--primary': os.accentColor } as React.CSSProperties}
     >
-      {/* Persistent Wallpaper Layer (Visible when not powered off) */}
-      {os.powerState !== 'poweredOff' && (
-        <Wallpaper wallpaperId={os.currentWallpaperId} />
-      )}
+      {/* Background Wallpaper (always visible once powered on) */}
+      <AnimatePresence mode="popLayout">
+        {os.powerState !== 'poweredOff' && (
+          <Wallpaper key="wallpaper" wallpaperId={os.currentWallpaperId} />
+        )}
+      </AnimatePresence>
 
       <AnimatePresence mode="sync">
         {os.powerState === 'poweredOff' && (
@@ -75,10 +77,10 @@ export default function OSPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.5 }}
             className="absolute inset-0 w-full h-full"
           >
-            {/* Interactive Desktop Layer */}
+            {/* Desktop Icons & Logic */}
             <Desktop 
               onOpenApp={os.openApp} 
               fileSystem={os.fileSystem}
@@ -97,7 +99,7 @@ export default function OSPage() {
               onShutdown={os.shutdown}
             />
 
-            {/* Window Manager Layer */}
+            {/* Window Management */}
             <div className="absolute inset-0 pointer-events-none z-50">
               <AnimatePresence>
                 {os.openWindows.map((win) => {
@@ -125,7 +127,7 @@ export default function OSPage() {
               </AnimatePresence>
             </div>
 
-            {/* UI Overlays */}
+            {/* Overlays */}
             <StartMenu 
               isOpen={os.isStartMenuOpen} 
               onClose={() => os.setIsStartMenuOpen(false)} 
@@ -139,7 +141,7 @@ export default function OSPage() {
               onOpenApp={os.openApp} 
             />
 
-            {/* Floating System Dock */}
+            {/* Dock */}
             <Dock 
               openWindows={os.openWindows} 
               activeWindowId={os.activeWindowId}

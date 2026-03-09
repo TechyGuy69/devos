@@ -45,20 +45,13 @@ export function useOS() {
     if (typeof window === 'undefined') return;
 
     const init = () => {
-      // Check if system was already running in this session
-      const isRunning = sessionStorage.getItem('portfolio_running');
-      if (isRunning === 'true') {
-        setPowerState('running');
-      }
-
       // Load File System
       const savedFS = localStorage.getItem('devos_fs');
       if (savedFS) {
         try {
           const parsed = JSON.parse(savedFS);
-          // Explicitly filter out legacy items
           const cleaned = parsed.filter((item: FSItem) => 
-            !['README.txt', 'My Projects', 'readme.text', 'my project'].includes(item.name.toLowerCase())
+            !['README.txt', 'My Projects', 'readme.text', 'my project'].includes(item.name?.toLowerCase())
           );
           setFileSystem(cleaned);
         } catch (e) {
@@ -71,6 +64,14 @@ export function useOS() {
 
       const savedWallpaper = localStorage.getItem('devos_wallpaper');
       if (savedWallpaper) setCurrentWallpaperId(savedWallpaper);
+
+      // Check power state last
+      const isRunning = sessionStorage.getItem('portfolio_running');
+      if (isRunning === 'true') {
+        setPowerState('running');
+      } else {
+        setPowerState('poweredOff');
+      }
       
       setIsSystemInitialized(true);
     };
