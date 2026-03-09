@@ -46,9 +46,15 @@ export default function OSPage() {
   return (
     <main 
       className="relative w-screen h-screen overflow-hidden font-body bg-black"
-      style={{ '--primary': os.accentColor } as any}
     >
-      <AnimatePresence mode="wait">
+      {/* CSS Variable Injector to avoid full re-renders of the main tag */}
+      <style jsx global>{`
+        :root {
+          --primary: ${os.accentColor};
+        }
+      `}</style>
+
+      <AnimatePresence>
         {os.powerState === 'booting' && (
           <BootScreen key="boot" onComplete={os.setRunning} />
         )}
@@ -67,7 +73,7 @@ export default function OSPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
             className="relative w-full h-full"
           >
             {/* Background Layer */}
