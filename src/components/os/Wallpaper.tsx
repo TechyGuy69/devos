@@ -14,9 +14,9 @@ export function Wallpaper() {
     <div className="fixed inset-0 -z-10 overflow-hidden bg-[#0a0a0c]">
       {/* Immersive Background Image */}
       <motion.div 
-        initial={{ opacity: 0, scale: 1.05 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, ease: "easeOut" }}
         className="relative w-full h-full"
       >
         <Image
@@ -25,7 +25,7 @@ export function Wallpaper() {
           fill
           priority
           unoptimized
-          className="object-cover"
+          className="object-cover object-center"
           data-ai-hint={wallpaper.imageHint}
         />
       </motion.div>
