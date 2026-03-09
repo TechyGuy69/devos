@@ -57,7 +57,7 @@ export function Desktop({
         onRefresh();
         break;
       case 'change-wallpaper':
-        onWallpaperChange();
+        onOpenApp('wallpaper-selector', 'Wallpaper Settings');
         break;
       case 'set-color':
         onAccentChange(payload);
@@ -77,7 +77,7 @@ export function Desktop({
     >
       {/* Static App Grid */}
       <div className={cn("desktop-grid transition-opacity duration-300", isRefreshing && "opacity-40 scale-[0.99]")}>
-        {APPLICATIONS.filter(a => !['editor', 'explorer'].includes(a.id)).map((app) => {
+        {APPLICATIONS.filter(a => !['editor', 'explorer', 'wallpaper-selector'].includes(a.id)).map((app) => {
           const Icon = app.icon;
           return (
             <motion.button

@@ -8,7 +8,8 @@ import {
   Mail, 
   Github,
   FileText,
-  FolderOpen
+  FolderOpen,
+  Image as ImageIcon
 } from 'lucide-react';
 
 export interface AppDefinition {
@@ -19,6 +20,40 @@ export interface AppDefinition {
   component: string;
 }
 
+export interface WallpaperDefinition {
+  id: string;
+  name: string;
+  type: 'gradient' | 'image';
+  value: string;
+}
+
+export const WALLPAPERS: WallpaperDefinition[] = [
+  {
+    id: 'aurora',
+    name: 'Aurora Blue',
+    type: 'gradient',
+    value: 'linear-gradient(135deg, #0f172a, #1e3a8a, #312e81)'
+  },
+  {
+    id: 'cyber',
+    name: 'Cyber Night',
+    type: 'gradient',
+    value: 'linear-gradient(135deg, #020617, #0f172a, #0ea5e9)'
+  },
+  {
+    id: 'sunset',
+    name: 'Purple Sunset',
+    type: 'gradient',
+    value: 'linear-gradient(135deg, #1e1b4b, #7c3aed, #f59e0b)'
+  },
+  {
+    id: 'matrix',
+    name: 'Matrix Green',
+    type: 'gradient',
+    value: 'linear-gradient(135deg, #020617, #022c22, #065f46)'
+  }
+];
+
 export const APPLICATIONS: AppDefinition[] = [
   { id: 'about', name: 'About Me', icon: User, color: '#7F55F7', component: 'About' },
   { id: 'skills', name: 'Skills', icon: Cpu, color: '#F75590', component: 'Skills' },
@@ -28,6 +63,7 @@ export const APPLICATIONS: AppDefinition[] = [
   { id: 'contact', name: 'Contact', icon: Mail, color: '#FB923C', component: 'Contact' },
   { id: 'editor', name: 'Text Editor', icon: FileText, color: '#7F55F7', component: 'TextEditor' },
   { id: 'explorer', name: 'Explorer', icon: FolderOpen, color: '#84CEFF', component: 'FileExplorer' },
+  { id: 'wallpaper-selector', name: 'Wallpapers', icon: ImageIcon, color: '#38BDF8', component: 'WallpaperSelector' },
 ];
 
 export const DEVELOPER_CONTEXT = `

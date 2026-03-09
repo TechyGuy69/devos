@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from 'react';
+import { WALLPAPERS } from '@/lib/os-data';
 
 export type PowerState = 'booting' | 'running' | 'shuttingDown' | 'poweredOff';
 
@@ -38,7 +39,7 @@ export function useOS() {
   
   const [fileSystem, setFileSystem] = useState<FSItem[]>([]);
   const [accentColor, setAccentColor] = useState('255 91% 65%'); 
-  const [currentWallpaperId, setCurrentWallpaperId] = useState('desktop-wallpaper');
+  const [currentWallpaperId, setCurrentWallpaperId] = useState('aurora');
 
   // Initialize and Load Persistence
   useEffect(() => {
@@ -50,11 +51,7 @@ export function useOS() {
       if (savedFS) {
         try {
           const parsed = JSON.parse(savedFS);
-          // Clean up legacy items
-          const cleaned = parsed.filter((item: FSItem) => 
-            !['README.txt', 'My Projects', 'readme.text', 'my project'].includes(item.name?.toLowerCase())
-          );
-          setFileSystem(cleaned);
+          setFileSystem(parsed);
         } catch (e) {
           setFileSystem([]);
         }
@@ -64,7 +61,11 @@ export function useOS() {
       if (savedAccent) setAccentColor(savedAccent);
 
       const savedWallpaper = localStorage.getItem('devos_wallpaper');
-      if (savedWallpaper) setCurrentWallpaperId(savedWallpaper);
+      if (savedWallpaper && WALLPAPERS.some(w => w.id === savedWallpaper)) {
+        setCurrentWallpaperId(savedWallpaper);
+      } else {
+        setCurrentWallpaperId('aurora');
+      }
 
       // Restore session state
       const isRunning = sessionStorage.getItem('portfolio_running');
