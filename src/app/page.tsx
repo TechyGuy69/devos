@@ -38,13 +38,13 @@ export default function OSPage() {
 
   return (
     <main className="relative w-screen h-screen overflow-hidden font-body">
-      {/* Immersive Background */}
+      {/* Background Layer */}
       <Wallpaper />
 
-      {/* Desktop Layer */}
+      {/* Interactive Layer */}
       <Desktop onOpenApp={os.openApp} />
 
-      {/* Windows Layer */}
+      {/* Window Manager Layer */}
       <AnimatePresence>
         {os.openWindows.map((win) => {
           const app = APPLICATIONS.find(a => a.id === win.appId);
@@ -56,10 +56,12 @@ export default function OSPage() {
               icon={app?.icon}
               isActive={os.activeWindowId === win.id}
               isMinimized={win.isMinimized}
+              isMaximized={win.isMaximized}
               zIndex={win.zIndex}
               onFocus={() => os.focusWindow(win.id)}
               onClose={() => os.closeWindow(win.id)}
               onMinimize={() => os.minimizeWindow(win.id)}
+              onMaximize={() => os.toggleMaximize(win.id)}
             >
               {renderAppContent(win.appId)}
             </WindowFrame>
@@ -67,7 +69,7 @@ export default function OSPage() {
         })}
       </AnimatePresence>
 
-      {/* Overlay Components */}
+      {/* UI Overlays */}
       <StartMenu 
         isOpen={os.isStartMenuOpen} 
         onClose={() => os.setIsStartMenuOpen(false)} 
@@ -80,7 +82,7 @@ export default function OSPage() {
         onOpenApp={os.openApp} 
       />
 
-      {/* Modern Floating Dock */}
+      {/* Floating System Dock */}
       <Dock 
         openWindows={os.openWindows} 
         activeWindowId={os.activeWindowId}

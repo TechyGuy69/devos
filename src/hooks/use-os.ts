@@ -8,6 +8,7 @@ export interface WindowInstance {
   appId: string;
   title: string;
   isMinimized: boolean;
+  isMaximized: boolean;
   zIndex: number;
 }
 
@@ -17,40 +18,6 @@ export function useOS() {
   const [isStartMenuOpen, setIsStartMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
-  const openApp = useCallback((appId: string, title: string) => {
-    setOpenWindows((prev) => {
-      const existing = prev.find((w) => w.appId === appId);
-      if (existing) {
-        setActiveWindowId(existing.id);
-        return prev.map((w) => (w.id === existing.id ? { ...w, isMinimized: false } : w));
-      }
-
-      const newId = `${appId}-${Date.now()}`;
-      const newWindow: WindowInstance = {
-        id: newId,
-        appId,
-        title,
-        isMinimized: false,
-        zIndex: prev.length + 10,
-      };
-      setActiveWindowId(newId);
-      return [...prev, newWindow];
-    });
-    setIsStartMenuOpen(false);
-  }, []);
-
-  const closeWindow = useCallback((id: string) => {
-    setOpenWindows((prev) => prev.filter((w) => w.id !== id));
-    if (activeWindowId === id) setActiveWindowId(null);
-  }, [activeWindowId]);
-
-  const minimizeWindow = useCallback((id: string) => {
-    setOpenWindows((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, isMinimized: true } : w))
-    );
-    if (activeWindowId === id) setActiveWindowId(null);
-  }, [activeWindowId]);
-
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
       const maxZ = Math.max(0, ...prev.map((w) => w.zIndex));
@@ -58,6 +25,50 @@ export function useOS() {
     });
     setActiveWindowId(id);
   }, []);
+
+  const openApp = useCallback((appId: string, title: string) => {
+    setOpenWindows((prev) => {
+      const existing = prev.find((w) => w.appId === appId);
+      if (existing) {
+        // If already open, just focus/restore it
+        focusWindow(existing.id);
+        return prev;
+      }
+
+      const newId = `${appId}-${Date.now()}`;
+      const maxZ = Math.max(0, ...prev.map((w) => w.zIndex));
+      const newWindow: WindowInstance = {
+        id: newId,
+        appId,
+        title,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: maxZ + 1,
+      };
+      setActiveWindowId(newId);
+      return [...prev, newWindow];
+    });
+    setIsStartMenuOpen(false);
+  }, [focusWindow]);
+
+  const closeWindow = useCallback((id: string) => {
+    setOpenWindows((prev) => prev.filter((w) => w.id !== id));
+    setActiveWindowId((current) => (current === id ? null : current));
+  }, []);
+
+  const minimizeWindow = useCallback((id: string) => {
+    setOpenWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, isMinimized: true } : w))
+    );
+    setActiveWindowId((current) => (current === id ? null : current));
+  }, []);
+
+  const toggleMaximize = useCallback((id: string) => {
+    setOpenWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, isMaximized: !w.isMaximized, isMinimized: false } : w))
+    );
+    focusWindow(id);
+  }, [focusWindow]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -76,6 +87,7 @@ export function useOS() {
     openApp,
     closeWindow,
     minimizeWindow,
+    toggleMaximize,
     focusWindow,
     isStartMenuOpen,
     setIsStartMenuOpen,
