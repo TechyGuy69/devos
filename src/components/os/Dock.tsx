@@ -103,7 +103,7 @@ export function Dock({
           <button 
             onClick={onSearchToggle}
             className="p-3 rounded-2xl hover:bg-white/10 transition-all group"
-            title="Search"
+            title="Search (Ctrl+K)"
           >
             <Search className="w-5 h-5 text-white/60 group-hover:text-white" />
           </button>
