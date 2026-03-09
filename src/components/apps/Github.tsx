@@ -55,7 +55,7 @@ export function Github() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const username = 'usnish';
+        const username = 'TechyGuy69';
         const [userRes, reposRes] = await Promise.all([
           fetch(`https://api.github.com/users/${username}`),
           fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`)
@@ -128,7 +128,7 @@ export function Github() {
             <div className="w-24 h-24 rounded-3xl overflow-hidden glass neon-border p-1">
               <img 
                 src={user?.avatar_url} 
-                alt={user?.name} 
+                alt={user?.name || user?.login} 
                 className="w-full h-full object-cover rounded-2xl"
               />
             </div>
@@ -138,9 +138,9 @@ export function Github() {
           </motion.div>
 
           <div className="flex-1 text-center md:text-left space-y-2">
-            <h1 className="text-3xl font-bold text-white font-headline">{user?.name}</h1>
+            <h1 className="text-3xl font-bold text-white font-headline">{user?.name || user?.login}</h1>
             <p className="text-white/40 text-sm font-medium">@{user?.login}</p>
-            <p className="text-white/70 text-sm max-w-xl leading-relaxed">{user?.bio}</p>
+            <p className="text-white/70 text-sm max-w-xl leading-relaxed">{user?.bio || "No bio available."}</p>
             
             <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
               <StatBadge icon={Users} label="Followers" value={user?.followers || 0} color="text-secondary" />
@@ -167,33 +167,39 @@ export function Github() {
           <div className="glass p-6 rounded-2xl border-white/5 space-y-6">
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-secondary">Language Distribution</h3>
             <div className="h-64 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={chartData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={80}
-                    paddingAngle={5}
-                    dataKey="value"
-                  >
-                    {chartData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: '#16141a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', fontSize: '12px' }}
-                    itemStyle={{ color: '#fff' }}
-                  />
-                  <Legend 
-                    verticalAlign="bottom" 
-                    height={36} 
-                    iconType="circle"
-                    formatter={(value) => <span className="text-[10px] text-white/60 font-medium">{value}</span>}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
+              {chartData.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={chartData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={80}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {chartData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip 
+                      contentStyle={{ backgroundColor: '#16141a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', fontSize: '12px' }}
+                      itemStyle={{ color: '#fff' }}
+                    />
+                    <Legend 
+                      verticalAlign="bottom" 
+                      height={36} 
+                      iconType="circle"
+                      formatter={(value) => <span className="text-[10px] text-white/60 font-medium">{value}</span>}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="h-full flex items-center justify-center text-white/20 text-[10px] uppercase tracking-widest">
+                  No language data
+                </div>
+              )}
             </div>
           </div>
 
@@ -211,9 +217,13 @@ export function Github() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {repos.map((repo, idx) => (
+            {repos.length > 0 ? repos.map((repo, idx) => (
               <RepoCard key={repo.id} repo={repo} index={idx} />
-            ))}
+            )) : (
+              <div className="col-span-full py-12 text-center text-white/20 italic text-sm">
+                No public repositories found.
+              </div>
+            )}
           </div>
         </div>
       </div>
