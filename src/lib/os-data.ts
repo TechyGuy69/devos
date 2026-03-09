@@ -22,7 +22,7 @@ export const APPLICATIONS: AppDefinition[] = [
   { id: 'projects', name: 'Projects', icon: Briefcase, color: '#84CEFF', component: 'Projects' },
   { id: 'skills', name: 'Skills', icon: Cpu, color: '#F75590', component: 'Skills' },
   { id: 'terminal', name: 'Terminal', icon: TerminalIcon, color: '#4ADE80', component: 'Terminal' },
-  { id: 'github', name: 'GitHub Stats', icon: Github, color: '#FFFFFF', component: 'Github' },
+  { id: 'github', name: 'GitHub Dashboard', icon: Github, color: '#FFFFFF', component: 'Github' },
   { id: 'ai', name: 'AI Assistant', icon: Code2, color: '#A78BFA', component: 'AI' },
   { id: 'contact', name: 'Contact', icon: Mail, color: '#FB923C', component: 'Contact' },
 ];
