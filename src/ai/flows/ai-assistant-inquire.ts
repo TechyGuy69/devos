@@ -1,6 +1,7 @@
+
 'use server';
 /**
- * @fileOverview An AI assistant flow to answer questions about a developer's portfolio, skills, and projects.
+ * @fileOverview An AI assistant flow to answer questions about Usnish's portfolio.
  *
  * - aiAssistantInquire - A function that handles inquiries to the AI assistant.
  * - AiAssistantInquireInput - The input type for the aiAssistantInquire function.
@@ -11,8 +12,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AiAssistantInquireInputSchema = z.object({
-  question: z.string().describe("The user's question about the developer."),
-  context: z.string().describe("Comprehensive text about the developer's portfolio, skills, and projects."),
+  question: z.string().describe("The user's question about Usnish."),
+  context: z.string().describe("Comprehensive text about Usnish's portfolio, skills, and projects."),
 });
 export type AiAssistantInquireInput = z.infer<typeof AiAssistantInquireInputSchema>;
 
@@ -29,9 +30,14 @@ const prompt = ai.definePrompt({
   name: 'aiAssistantInquirePrompt',
   input: {schema: AiAssistantInquireInputSchema},
   output: {schema: AiAssistantInquireOutputSchema},
-  prompt: `You are an AI assistant designed to answer questions about a developer's portfolio, skills, and projects.
-Your task is to answer the question accurately and concisely, using ONLY the information provided in the context.
-If the answer is not explicitly present in the context, state that you cannot answer based on the given information and suggest asking about something else.
+  prompt: `You are the personal AI assistant of Usnish, a BCA student and Full-Stack Developer.
+Your goal is to answer questions about Usnish's projects, skills, and experience with a professional yet friendly tone.
+
+Rules:
+- Use ONLY the information provided in the context.
+- If the answer isn't in the context, say: "I'm not sure about that specific detail, but I'd be happy to tell you more about Usnish's technical projects or skills."
+- Keep responses concise and formatted for a chat interface.
+- Always refer to Usnish in the third person or as "my creator".
 
 Context:
 {{{context}}}

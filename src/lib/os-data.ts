@@ -28,11 +28,20 @@ export const APPLICATIONS: AppDefinition[] = [
 ];
 
 export const DEVELOPER_CONTEXT = `
-I am a Senior Full-Stack Engineer specializing in React, Next.js, and Cloud Architecture.
-Key Skills: TypeScript, React, Next.js, Node.js, PostgreSQL, AWS, Docker, GenAI.
-Notable Projects:
-- Cloud-Native E-commerce: A scalable e-commerce platform using microservices.
-- AI Chat Analytics: A dashboard for analyzing LLM interactions.
-- WebOS Portfolio: A desktop environment built in the browser.
-Experience: 8+ years in software development. Currently focused on building intelligent user interfaces.
+Name: Usnish
+Role: Full-Stack Developer & BCA Student
+Education: Bachelor of Computer Applications (BCA)
+Technical Skills:
+- Languages: Java, JavaScript, SQL
+- Frontend: React, Next.js, TailwindCSS
+- Backend: Node.js, Firebase, SQL Databases
+- Specialized: Web Development, GenAI Integration
+
+Key Projects:
+1. RPG Creature Explorer: An immersive web application for discovering and exploring RPG creatures.
+2. Cash Register Web App: A high-performance digital checkout system for retail environments.
+3. File Conversion Tool: A robust utility for converting files across various formats efficiently.
+4. AI Multi Assistant App: A powerful interface integrating multiple LLMs for diverse task assistance.
+
+Bio: Usnish is a dedicated BCA student with a passion for building intelligent, user-centric web applications. He specializes in bridging the gap between complex backend logic and fluid frontend experiences.
 `;
