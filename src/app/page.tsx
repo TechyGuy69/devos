@@ -1,6 +1,6 @@
-
 "use client";
 
+import { useState, useEffect } from 'react';
 import { useOS } from '@/hooks/use-os';
 import { Desktop } from '@/components/os/Desktop';
 import { Dock } from '@/components/os/Dock';
@@ -8,7 +8,8 @@ import { WindowFrame } from '@/components/os/WindowFrame';
 import { StartMenu } from '@/components/os/StartMenu';
 import { CommandPalette } from '@/components/os/CommandPalette';
 import { Wallpaper } from '@/components/os/Wallpaper';
-import { AnimatePresence } from 'framer-motion';
+import { BootScreen } from '@/components/os/BootScreen';
+import { AnimatePresence, motion } from 'framer-motion';
 import { APPLICATIONS } from '@/lib/os-data';
 
 // App dynamic imports
@@ -22,6 +23,19 @@ import { Contact } from '@/components/apps/Contact';
 
 export default function OSPage() {
   const os = useOS();
+  const [isBooting, setIsBooting] = useState(true);
+
+  useEffect(() => {
+    const hasBooted = sessionStorage.getItem('portfolio_booted');
+    if (hasBooted) {
+      setIsBooting(false);
+    }
+  }, []);
+
+  const handleBootComplete = () => {
+    setIsBooting(false);
+    sessionStorage.setItem('portfolio_booted', 'true');
+  };
 
   const renderAppContent = (appId: string) => {
     switch (appId) {
@@ -37,63 +51,77 @@ export default function OSPage() {
   };
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden font-body">
-      {/* Background Layer */}
-      <Wallpaper />
+    <main className="relative w-screen h-screen overflow-hidden font-body bg-black">
+      <AnimatePresence mode="wait">
+        {isBooting ? (
+          <BootScreen key="boot" onComplete={handleBootComplete} />
+        ) : (
+          <motion.div 
+            key="os-ui"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, ease: "easeOut" }}
+            className="relative w-full h-full"
+          >
+            {/* Background Layer */}
+            <Wallpaper />
 
-      {/* Interactive Layer */}
-      <Desktop onOpenApp={os.openApp} />
+            {/* Interactive Layer */}
+            <Desktop onOpenApp={os.openApp} />
 
-      {/* Window Manager Layer */}
-      <div className="absolute inset-0 pointer-events-none">
-        <AnimatePresence>
-          {os.openWindows.map((win) => {
-            const app = APPLICATIONS.find(a => a.id === win.appId);
-            return (
-              <div key={win.id} className="pointer-events-auto">
-                <WindowFrame
-                  id={win.id}
-                  title={win.title}
-                  icon={app?.icon}
-                  isActive={os.activeWindowId === win.id}
-                  isMinimized={win.isMinimized}
-                  isMaximized={win.isMaximized}
-                  zIndex={win.zIndex}
-                  onFocus={() => os.focusWindow(win.id)}
-                  onClose={() => os.closeWindow(win.id)}
-                  onMinimize={() => os.minimizeWindow(win.id)}
-                  onMaximize={() => os.toggleMaximize(win.id)}
-                >
-                  {renderAppContent(win.appId)}
-                </WindowFrame>
-              </div>
-            );
-          })}
-        </AnimatePresence>
-      </div>
+            {/* Window Manager Layer */}
+            <div className="absolute inset-0 pointer-events-none">
+              <AnimatePresence>
+                {os.openWindows.map((win) => {
+                  const app = APPLICATIONS.find(a => a.id === win.appId);
+                  return (
+                    <div key={win.id} className="pointer-events-auto">
+                      <WindowFrame
+                        id={win.id}
+                        title={win.title}
+                        icon={app?.icon}
+                        isActive={os.activeWindowId === win.id}
+                        isMinimized={win.isMinimized}
+                        isMaximized={win.isMaximized}
+                        zIndex={win.zIndex}
+                        onFocus={() => os.focusWindow(win.id)}
+                        onClose={() => os.closeWindow(win.id)}
+                        onMinimize={() => os.minimizeWindow(win.id)}
+                        onMaximize={() => os.toggleMaximize(win.id)}
+                      >
+                        {renderAppContent(win.appId)}
+                      </WindowFrame>
+                    </div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
 
-      {/* UI Overlays */}
-      <StartMenu 
-        isOpen={os.isStartMenuOpen} 
-        onClose={() => os.setIsStartMenuOpen(false)} 
-        onOpenApp={os.openApp}
-      />
+            {/* UI Overlays */}
+            <StartMenu 
+              isOpen={os.isStartMenuOpen} 
+              onClose={() => os.setIsStartMenuOpen(false)} 
+              onOpenApp={os.openApp}
+            />
 
-      <CommandPalette 
-        isOpen={os.isCommandPaletteOpen} 
-        onClose={() => os.setIsCommandPaletteOpen(false)} 
-        onOpenApp={os.openApp} 
-      />
+            <CommandPalette 
+              isOpen={os.isCommandPaletteOpen} 
+              onClose={() => os.setIsCommandPaletteOpen(false)} 
+              onOpenApp={os.openApp} 
+            />
 
-      {/* Floating System Dock */}
-      <Dock 
-        openWindows={os.openWindows} 
-        activeWindowId={os.activeWindowId}
-        onFocus={os.focusWindow}
-        onOpenApp={os.openApp}
-        onStartToggle={() => os.setIsStartMenuOpen(!os.isStartMenuOpen)}
-        onSearchToggle={() => os.setIsCommandPaletteOpen(true)}
-      />
+            {/* Floating System Dock */}
+            <Dock 
+              openWindows={os.openWindows} 
+              activeWindowId={os.activeWindowId}
+              onFocus={os.focusWindow}
+              onOpenApp={os.openApp}
+              onStartToggle={() => os.setIsStartMenuOpen(!os.isStartMenuOpen)}
+              onSearchToggle={() => os.setIsCommandPaletteOpen(true)}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
