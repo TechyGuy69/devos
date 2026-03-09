@@ -51,11 +51,8 @@ export function useOS() {
     if (savedFS) {
       setFileSystem(JSON.parse(savedFS));
     } else {
-      // Default items
-      setFileSystem([
-        { id: 'readme', name: 'README.txt', type: 'file', content: 'Welcome to DevOS!\n\nThis is a fully functional file system.\nYou can create folders, edit text files, and everything persists.', parentId: 'desktop', x: 100, y: 100 },
-        { id: 'projects-folder', name: 'My Projects', type: 'folder', parentId: 'desktop', x: 100, y: 200 }
-      ]);
+      // Default items: Start with an empty desktop as requested
+      setFileSystem([]);
     }
 
     const savedAccent = localStorage.getItem('devos_accent');
@@ -67,9 +64,7 @@ export function useOS() {
 
   // Save Persistence
   useEffect(() => {
-    if (fileSystem.length > 0) {
-      localStorage.setItem('devos_fs', JSON.stringify(fileSystem));
-    }
+    localStorage.setItem('devos_fs', JSON.stringify(fileSystem));
   }, [fileSystem]);
 
   useEffect(() => {
