@@ -211,9 +211,11 @@ export function OSProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k' && powerState === 'running') {
-        e.preventDefault();
-        setIsCommandPaletteOpen(prev => !prev);
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        if (powerState === 'running') {
+          e.preventDefault();
+          setIsCommandPaletteOpen(prev => !prev);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
