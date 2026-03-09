@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useOS } from '@/hooks/use-os';
@@ -36,7 +37,7 @@ export default function OSPage() {
   };
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden bg-background font-body">
+    <main className="relative w-screen h-screen overflow-hidden font-body">
       {/* Immersive Background */}
       <Wallpaper />
 
