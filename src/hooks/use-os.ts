@@ -34,7 +34,7 @@ export function useOS() {
   const [isStartMenuOpen, setIsStartMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [powerState, setPowerState] = useState<PowerState>('poweredOff');
-  const isInitialized = useRef(false);
+  const [isSystemInitialized, setIsSystemInitialized] = useState(false);
   
   // File System State
   const [fileSystem, setFileSystem] = useState<FSItem[]>([]);
@@ -43,17 +43,20 @@ export function useOS() {
 
   // Initialize and Load Persistence
   useEffect(() => {
-    if (isInitialized.current) return;
+    if (isSystemInitialized) return;
     
+    // Check if system was already running in this session
     const isRunning = sessionStorage.getItem('portfolio_running');
     if (isRunning === 'true') {
       setPowerState('running');
     }
 
+    // Load File System
     const savedFS = localStorage.getItem('devos_fs');
     if (savedFS) {
       try {
         const parsed = JSON.parse(savedFS);
+        // Ensure clean slate as requested (filter legacy items if any)
         const filtered = parsed.filter((item: FSItem) => 
           item.name !== 'README.txt' && 
           item.name !== 'My Projects' &&
@@ -72,27 +75,27 @@ export function useOS() {
     const savedWallpaper = localStorage.getItem('devos_wallpaper');
     if (savedWallpaper) setCurrentWallpaperId(savedWallpaper);
     
-    isInitialized.current = true;
-  }, []);
+    setIsSystemInitialized(true);
+  }, [isSystemInitialized]);
 
   // Save Persistence
   useEffect(() => {
-    if (isInitialized.current) {
+    if (isSystemInitialized) {
       localStorage.setItem('devos_fs', JSON.stringify(fileSystem));
     }
-  }, [fileSystem]);
+  }, [fileSystem, isSystemInitialized]);
 
   useEffect(() => {
-    if (isInitialized.current) {
+    if (isSystemInitialized) {
       localStorage.setItem('devos_accent', accentColor);
     }
-  }, [accentColor]);
+  }, [accentColor, isSystemInitialized]);
 
   useEffect(() => {
-    if (isInitialized.current) {
+    if (isSystemInitialized) {
       localStorage.setItem('devos_wallpaper', currentWallpaperId);
     }
-  }, [currentWallpaperId]);
+  }, [currentWallpaperId, isSystemInitialized]);
 
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
@@ -256,6 +259,7 @@ export function useOS() {
     powerOn,
     setRunning,
     setPoweredOff,
+    isSystemInitialized,
     // File System
     fileSystem,
     createItem,

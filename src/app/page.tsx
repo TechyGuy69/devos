@@ -43,6 +43,9 @@ export default function OSPage() {
     }
   };
 
+  // Wait for initial system check to finish before rendering state-dependent UI
+  if (!os.isSystemInitialized) return <div className="w-screen h-screen bg-black" />;
+
   return (
     <main 
       className="relative w-screen h-screen overflow-hidden font-body bg-black"
@@ -54,7 +57,7 @@ export default function OSPage() {
         }
       `}</style>
 
-      <AnimatePresence>
+      <AnimatePresence mode="sync">
         {os.powerState === 'booting' && (
           <BootScreen key="boot" onComplete={os.setRunning} />
         )}
@@ -74,7 +77,7 @@ export default function OSPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="relative w-full h-full"
+            className="absolute inset-0 w-full h-full"
           >
             {/* Background Layer */}
             <Wallpaper wallpaperId={os.currentWallpaperId} />
