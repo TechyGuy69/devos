@@ -51,17 +51,12 @@ export default function OSPage() {
 
   return (
     <main 
-      className="relative w-screen h-screen overflow-hidden font-body bg-black"
+      className="relative w-screen h-screen overflow-hidden font-body"
       style={{ '--primary': os.accentColor } as React.CSSProperties}
     >
-      {/* Background stays visible across states once power is on */}
-      <AnimatePresence>
-        {os.powerState !== 'poweredOff' && (
-          <Wallpaper key="global-wallpaper" wallpaperId={os.currentWallpaperId} />
-        )}
-      </AnimatePresence>
+      <Wallpaper wallpaperId={os.currentWallpaperId} />
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence mode="wait">
         {os.powerState === 'poweredOff' && (
           <PowerOffScreen key="power-off" onPowerOn={os.powerOn} />
         )}
@@ -76,10 +71,8 @@ export default function OSPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
             className="absolute inset-0 w-full h-full z-10"
           >
-            {/* Desktop Layer */}
             <Desktop 
               onOpenApp={os.openApp} 
               fileSystem={os.fileSystem}
@@ -87,13 +80,12 @@ export default function OSPage() {
               deleteItem={os.deleteItem}
               renameItem={os.renameItem}
               updateItemPosition={os.updateItemPosition}
-              onRefresh={() => console.log('System refreshed')}
+              onRefresh={() => {}}
               onWallpaperChange={() => os.openApp('wallpaper-selector', 'Wallpaper Settings')}
               onAccentChange={os.setAccentColor}
               onShutdown={os.shutdown}
             />
 
-            {/* Window Management Layer */}
             <div className="absolute inset-0 pointer-events-none z-20">
               <AnimatePresence mode="popLayout">
                 {os.openWindows.map((win) => {
@@ -121,7 +113,6 @@ export default function OSPage() {
               </AnimatePresence>
             </div>
 
-            {/* UI Overlays Layer */}
             <div className="z-30 relative h-full pointer-events-none">
               <StartMenu 
                 isOpen={os.isStartMenuOpen} 

@@ -1,6 +1,7 @@
 
 import type {Metadata} from 'next';
 import './globals.css';
+import { OSProvider } from '@/hooks/use-os';
 
 export const metadata: Metadata = {
   title: 'Developer OS | Portfolio',
@@ -20,7 +21,9 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased selection:bg-primary/30">
-        {children}
+        <OSProvider>
+          {children}
+        </OSProvider>
       </body>
     </html>
   );
