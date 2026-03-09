@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -81,6 +82,13 @@
   @apply bg-primary/30 rounded-full hover:bg-primary/50 transition-colors;
 }
 
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20;
+}
+
 /* Desktop Icon Layout Grid */
 .desktop-grid {
   display: grid;
@@ -90,4 +98,8 @@
   gap: 16px;
   height: 100%;
   padding: 24px;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }

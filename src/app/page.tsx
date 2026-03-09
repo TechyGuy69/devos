@@ -28,7 +28,7 @@ export default function OSPage() {
       case 'about': return <About />;
       case 'projects': return <Projects />;
       case 'skills': return <Skills />;
-      case 'terminal': return <Terminal />;
+      case 'terminal': return <Terminal openApp={os.openApp} />;
       case 'github': return <Github />;
       case 'ai': return <AI />;
       case 'contact': return <Contact />;
