@@ -17,18 +17,18 @@ export function StartMenu({ isOpen, onClose, onOpenApp, onShutdown }: StartMenuP
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Click Outside Overlay */}
+          {/* Click Outside Overlay - Invisible but blocks clicks outside the menu */}
           <div 
-            className="fixed inset-0 z-[799]" 
+            className="fixed inset-0 z-[649] bg-transparent" 
             onClick={onClose} 
           />
           
           <motion.div 
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed bottom-[80px] left-4 w-[400px] glass-dark rounded-2xl shadow-2xl neon-border z-[800] overflow-hidden"
+            className="fixed bottom-[80px] left-[20px] w-[400px] glass-dark rounded-2xl shadow-2xl border border-white/10 z-[650] overflow-hidden"
           >
             <div className="p-6">
               <div className="flex items-center gap-4 mb-8 p-3 glass rounded-xl border-white/5">
@@ -45,7 +45,9 @@ export function StartMenu({ isOpen, onClose, onOpenApp, onShutdown }: StartMenuP
                 {APPLICATIONS.map((app) => (
                   <button 
                     key={app.id}
-                    onClick={() => onOpenApp(app.id, app.name)}
+                    onClick={() => {
+                      onOpenApp(app.id, app.name);
+                    }}
                     className="flex flex-col items-center gap-2 group outline-none"
                   >
                     <div 

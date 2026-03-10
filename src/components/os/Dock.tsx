@@ -39,7 +39,10 @@ export function Dock({
       <div className="flex items-center gap-2 pointer-events-auto glass-dock px-3 py-2 rounded-[28px] border border-white/10 shadow-2xl">
         {/* Start Button */}
         <button 
-          onClick={onStartToggle}
+          onClick={(e) => {
+            e.stopPropagation();
+            onStartToggle();
+          }}
           className="p-3 rounded-2xl hover:bg-white/10 transition-all group relative outline-none"
           title="Start Menu"
         >

@@ -93,12 +93,12 @@ export function DesktopItem({ item, onRename, onDelete, onPositionChange, onOpen
       <AnimatePresence>
         {isContextMenuOpen && (
           <>
-            <div className="fixed inset-0 z-[849]" onClick={() => setIsContextMenuOpen(false)} onContextMenu={(e) => { e.preventDefault(); setIsContextMenuOpen(false); }} />
+            <div className="fixed inset-0 z-[799]" onClick={() => setIsContextMenuOpen(false)} onContextMenu={(e) => { e.preventDefault(); setIsContextMenuOpen(false); }} />
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="fixed z-[850] glass-dark rounded-xl border border-white/10 shadow-2xl py-1 min-w-[140px]"
+              className="fixed z-[800] glass-dark rounded-xl border border-white/10 shadow-2xl py-1 min-w-[140px]"
               style={{ left: menuPos.x, top: menuPos.y }}
             >
               <button onClick={() => { setIsContextMenuOpen(false); onOpen(); }} className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-white/80 hover:bg-primary hover:text-white transition-colors outline-none">

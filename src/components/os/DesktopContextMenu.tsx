@@ -50,13 +50,13 @@ export function DesktopContextMenu({ x, y, onClose, onAction }: ContextMenuProps
 
   return (
     <>
-      <div className="fixed inset-0 z-[849]" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
+      <div className="fixed inset-0 z-[799]" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.1 }}
-        className="fixed z-[850] glass-dark rounded-xl border border-white/10 shadow-2xl py-1.5 min-w-[180px] overflow-visible"
+        className="fixed z-[800] glass-dark rounded-xl border border-white/10 shadow-2xl py-1.5 min-w-[180px] overflow-visible"
         style={{ left: x, top: y }}
       >
         {menuItems.map((item, idx) => {

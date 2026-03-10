@@ -38,7 +38,7 @@ interface OSContextType {
   toggleMaximize: (id: string) => void;
   focusWindow: (id: string) => void;
   isStartMenuOpen: boolean;
-  setIsStartMenuOpen: (open: boolean) => void;
+  setIsStartMenuOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
   isCommandPaletteOpen: boolean;
   setIsCommandPaletteOpen: (open: boolean) => void;
   powerState: PowerState;
@@ -113,15 +113,17 @@ export function OSProvider({ children }: { children: ReactNode }) {
 
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
-      // BASE ZINDEX for windows starts at 600
-      const maxZ = Math.max(600, ...prev.map((w) => w.zIndex));
-      return prev.map((w) => (w.id === id ? { ...w, zIndex: maxZ + 1, isMinimized: false } : w));
+      // BASE ZINDEX for windows starts at 600, capped at 700 to keep UI clean
+      const currentMax = Math.max(600, ...prev.map((w) => w.zIndex));
+      const nextZ = currentMax >= 700 ? 600 : currentMax + 1;
+      
+      return prev.map((w) => (w.id === id ? { ...w, zIndex: nextZ, isMinimized: false } : w));
     });
     setActiveWindowId(id);
   }, []);
 
   const openApp = useCallback((appId: string, title: string, metadata?: WindowInstance['metadata']) => {
-    setIsStartMenuOpen(false); // ALWAYS CLOSE MENU ON OPEN
+    setIsStartMenuOpen(false); 
     setIsCommandPaletteOpen(false);
 
     setOpenWindows((prev) => {
@@ -132,21 +134,21 @@ export function OSProvider({ children }: { children: ReactNode }) {
       });
 
       if (existing) {
-        // Use a timeout to focus after the state update cycle if needed, 
-        // but here we just return and trigger focus in the same cycle via a separate call
         return prev;
       }
 
       const newId = `${appId}-${Date.now()}`;
-      const maxZ = Math.max(600, ...prev.map((w) => w.zIndex));
+      const currentMax = Math.max(600, ...prev.map((w) => w.zIndex));
+      const nextZ = currentMax >= 700 ? 600 : currentMax + 1;
+      
       const newWindow: WindowInstance = {
-        id: newId, appId, title, isMinimized: false, isMaximized: false, zIndex: maxZ + 1, metadata
+        id: newId, appId, title, isMinimized: false, isMaximized: false, zIndex: nextZ, metadata
       };
       
       return [...prev, newWindow];
     });
 
-    // Handle focusing
+    // Handle focusing after mount
     setTimeout(() => {
       setOpenWindows(prev => {
         const win = prev.find(w => {
@@ -155,9 +157,10 @@ export function OSProvider({ children }: { children: ReactNode }) {
           return w.appId === appId;
         });
         if (win) {
-          const maxZ = Math.max(600, ...prev.map((w) => w.zIndex));
+          const currentMax = Math.max(600, ...prev.map((w) => w.zIndex));
+          const nextZ = currentMax >= 700 ? 600 : currentMax + 1;
           setActiveWindowId(win.id);
-          return prev.map(w => w.id === win.id ? { ...w, zIndex: maxZ + 1, isMinimized: false } : w);
+          return prev.map(w => w.id === win.id ? { ...w, zIndex: nextZ, isMinimized: false } : w);
         }
         return prev;
       });

@@ -127,7 +127,7 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            className="relative w-full max-w-lg glass-dark rounded-2xl overflow-hidden shadow-2xl neon-border"
+            className="relative w-full max-w-lg glass-dark rounded-2xl overflow-hidden shadow-2xl border border-white/10"
           >
             <div className="flex items-center px-5 py-4 border-b border-white/10">
               <Search className="w-5 h-5 text-white/40 mr-4" />
