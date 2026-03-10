@@ -63,6 +63,7 @@ interface OSContextType {
 const OSContext = createContext<OSContextType | null>(null);
 
 const WINDOW_BASE_Z = 600;
+const WINDOW_MAX_Z = 799;
 
 export function OSProvider({ children }: { children: ReactNode }) {
   const [openWindows, setOpenWindows] = useState<WindowInstance[]>([]);
@@ -133,7 +134,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
       const currentMax = Math.max(WINDOW_BASE_Z, ...prev.map((w) => w.zIndex));
-      const nextZ = currentMax >= 799 ? WINDOW_BASE_Z : currentMax + 1;
+      const nextZ = currentMax >= WINDOW_MAX_Z ? WINDOW_BASE_Z : currentMax + 1;
       
       return prev.map((w) => (w.id === id ? { ...w, zIndex: nextZ, isMinimized: false } : w));
     });
@@ -158,7 +159,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
 
       const newId = `${appId}-${Date.now()}`;
       const currentMax = Math.max(WINDOW_BASE_Z, ...prev.map((w) => w.zIndex));
-      const nextZ = currentMax >= 799 ? WINDOW_BASE_Z : currentMax + 1;
+      const nextZ = currentMax >= WINDOW_MAX_Z ? WINDOW_BASE_Z : currentMax + 1;
       
       const newWindow: WindowInstance = {
         id: newId, appId, title, isMinimized: false, isMaximized: false, zIndex: nextZ, metadata

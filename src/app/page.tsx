@@ -71,11 +71,9 @@ export default function OSPage() {
 
   return (
     <main 
-      className="relative w-screen h-screen overflow-hidden font-body"
+      className="relative w-screen h-screen overflow-hidden font-body bg-black"
       style={{ '--primary': os.accentColor } as React.CSSProperties}
     >
-      <Wallpaper wallpaperId={os.currentWallpaperId} />
-
       <AnimatePresence mode="sync">
         {os.powerState === 'poweredOff' && (
           <PowerOffScreen key="power-off" onPowerOn={os.powerOn} />
@@ -93,7 +91,12 @@ export default function OSPage() {
             exit={{ opacity: 0 }}
             className="absolute inset-0 w-full h-full"
           >
-            {/* Desktop Layer: Contains Icons and background interaction */}
+            {/* 1. Wallpaper Layer (z-0) */}
+            <div className="absolute inset-0 z-0">
+              <Wallpaper wallpaperId={os.currentWallpaperId} />
+            </div>
+
+            {/* 2. Desktop Icons Layer (z-100) */}
             <div className="absolute inset-0 z-[100]">
               <Desktop 
                 onOpenApp={os.openApp} 
@@ -109,8 +112,8 @@ export default function OSPage() {
               />
             </div>
 
-            {/* Window Layer: Contains all application windows */}
-            <div className="absolute inset-0 pointer-events-none z-[600]">
+            {/* 3. Window Manager Layer (z-600) */}
+            <div className="absolute inset-0 z-[600] pointer-events-none">
               <AnimatePresence mode="popLayout">
                 {os.openWindows.map((win) => {
                   const app = APPLICATIONS.find(a => a.id === win.appId);
@@ -137,8 +140,8 @@ export default function OSPage() {
               </AnimatePresence>
             </div>
 
-            {/* System UI Layer: Start Menu, Dock, Command Palette */}
-            <div className="z-[800] relative h-full pointer-events-none">
+            {/* 4. Start Menu Layer (z-800) */}
+            <div className="z-[800] relative pointer-events-none">
               <StartMenu 
                 isOpen={os.isStartMenuOpen} 
                 onClose={() => os.setIsStartMenuOpen(false)} 
@@ -146,14 +149,19 @@ export default function OSPage() {
                 onShutdown={os.shutdown}
                 onRestart={os.restart}
               />
+            </div>
 
-              <div className="z-[900] pointer-events-auto">
+            {/* 5. Dock & Command Palette Layer (z-900) */}
+            <div className="z-[900] relative h-full pointer-events-none">
+              <div className="absolute inset-0 pointer-events-none">
                 <CommandPalette 
                   isOpen={os.isCommandPaletteOpen} 
                   onClose={() => os.setIsCommandPaletteOpen(false)} 
                   onOpenApp={os.openApp} 
                 />
+              </div>
 
+              <div className="absolute bottom-0 left-0 right-0 pointer-events-auto">
                 <Dock 
                   openWindows={os.openWindows} 
                   activeWindowId={os.activeWindowId}

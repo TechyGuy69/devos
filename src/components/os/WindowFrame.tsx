@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from 'framer-motion';
@@ -86,7 +87,7 @@ export function WindowFrame({
       onMouseDown={onFocus}
       style={{ zIndex }}
       className={cn(
-        "fixed flex flex-col overflow-hidden glass-dark transition-[box-shadow,border,width,height,top,left] duration-300",
+        "fixed flex flex-col overflow-hidden glass-dark transition-[box-shadow,border,width,height,top,left] duration-300 pointer-events-auto",
         effectiveMaximized 
           ? "inset-0 md:inset-4 rounded-none md:rounded-2xl shadow-2xl" 
           : "top-[10%] left-[5%] md:left-[15%] w-[90%] md:w-[880px] h-[80%] md:h-[580px] rounded-2xl shadow-xl",
@@ -141,7 +142,7 @@ export function WindowFrame({
       </div>
 
       {/* Window Content - This part scrolls */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden bg-black/40 backdrop-blur-md custom-scrollbar">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden bg-black/60 backdrop-blur-md custom-scrollbar">
         {children}
       </div>
 
