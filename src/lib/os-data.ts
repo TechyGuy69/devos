@@ -9,7 +9,10 @@ import {
   Github,
   FileText,
   FolderOpen,
-  Image as ImageIcon
+  Image as ImageIcon,
+  GraduationCap,
+  Award,
+  Gamepad2
 } from 'lucide-react';
 
 export interface AppDefinition {
@@ -57,6 +60,10 @@ export const WALLPAPERS: WallpaperDefinition[] = [
 export const APPLICATIONS: AppDefinition[] = [
   { id: 'about', name: 'About Me', icon: User, color: '#7F55F7', component: 'About' },
   { id: 'skills', name: 'Skills', icon: Cpu, color: '#F75590', component: 'Skills' },
+  { id: 'experience', name: 'Experience', icon: Briefcase, color: '#4ADE80', component: 'Experience' },
+  { id: 'education', name: 'Education', icon: GraduationCap, color: '#84CEFF', component: 'Education' },
+  { id: 'certifications', name: 'Certifications', icon: Award, color: '#FB923C', component: 'Certifications' },
+  { id: 'projects', name: 'Projects', icon: Gamepad2, color: '#FACC15', component: 'Projects' },
   { id: 'terminal', name: 'Terminal', icon: TerminalIcon, color: '#4ADE80', component: 'Terminal' },
   { id: 'github', name: 'GitHub', icon: Github, color: '#FFFFFF', component: 'Github' },
   { id: 'ai', name: 'AI Assistant', icon: Code2, color: '#A78BFA', component: 'AI' },
@@ -67,20 +74,39 @@ export const APPLICATIONS: AppDefinition[] = [
 ];
 
 export const DEVELOPER_CONTEXT = `
-Name: Usnish
-Role: Full-Stack Developer & BCA Student
-Education: Bachelor of Computer Applications (BCA)
+Name: Usnish Banerjee
+Pronouns: He/Him
+Role: BCA Student & Full-Stack Developer
+Education: Bachelor of Computer Applications (BCA) at Techno Main Salt Lake, Kolkata (2023 - Present)
+Location: Kolkata, West Bengal, India
+
+About Usnish:
+Usnish is passionate about technology, programming, and building creative software solutions. He enjoys developing web applications, experimenting with AI technologies, and creating tools that combine functionality with modern UI design.
+
 Technical Skills:
-- Languages: Java, JavaScript, SQL
-- Frontend: React, Next.js, TailwindCSS
-- Backend: Node.js, Firebase, SQL Databases
-- Specialized: Web Development, GenAI Integration
+- Languages: C, Python, JavaScript, SQL, Java (Basic)
+- Web: HTML, CSS, JavaScript, Responsive Design
+- Tools: Git, GitHub, Microsoft Power BI, Microsoft Office, SQL Databases
+- Concepts: OOP, Web Dev, Data Representation, Agile Testing
+- Creative: Poster Design, Document Formatting, Typing
+
+Experience:
+- Web Development Intern at CodSoft (Feb 2025 - Mar 2025): Worked on real-world frontend projects.
+- AI Ambassador / Beta Tester at Plansom (Apr 2025 - Aug 2025): Tested AI tools and provided feedback.
+- AI Internship at Edunet Foundation (Aug 2025 - Sep 2025): Focused on AI concepts and data analysis.
+- AI-ML Virtual Internship at EduSkills / Google Program (Jul 2025 - Sep 2025): Hands-on experience with ML models.
 
 Key Projects:
-1. RPG Creature Explorer: An immersive web application for discovering and exploring RPG creatures.
-2. Cash Register Web App: A high-performance digital checkout system for retail environments.
-3. File Conversion Tool: A robust utility for converting files across various formats efficiently.
-4. AI Multi Assistant App: A powerful interface integrating multiple LLMs for diverse task assistance.
+1. DevOS: A browser-based portfolio OS simulating a desktop environment (Next.js, TypeScript, Tailwind, Firebase).
+2. Student Management System: Java GUI app for managing student records using Swing and OOP.
+3. ATM Simulation: Java-based ATM interface with a graphical GUI.
+4. Hand Tracker: Python app using Computer Vision to track gestures.
+5. Typing Tester: Web tool for measuring keyboard performance.
+6. SQL Result Management: Oracle SQL Plus system for automated GPA calculation.
+7. Swift Money (Hackathon Project): Personal finance tracking app from IndeHub Hackathon 2025.
 
-Bio: Usnish is a dedicated BCA student with a passion for building intelligent, user-centric web applications. He specializes in bridging the gap between complex backend logic and fluid frontend experiences.
+Certifications:
+- IBM Artificial Intelligence Fundamentals
+- freeCodeCamp: Scientific Computing with Python, JavaScript Algorithms, Front End Development Libraries, Responsive Web Design
+- Saylor Academy: Introduction to Java and OOP
 `;

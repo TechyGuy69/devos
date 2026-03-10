@@ -25,6 +25,9 @@ import { Contact } from '@/components/apps/Contact';
 import { TextEditor } from '@/components/apps/TextEditor';
 import { FileExplorer } from '@/components/apps/FileExplorer';
 import { WallpaperSelector } from '@/components/apps/WallpaperSelector';
+import { Education } from '@/components/apps/Education';
+import { Experience } from '@/components/apps/Experience';
+import { Certifications } from '@/components/apps/Certifications';
 
 export default function OSPage() {
   const os = useOS();
@@ -34,6 +37,9 @@ export default function OSPage() {
       case 'about': return <About />;
       case 'projects': return <Projects />;
       case 'skills': return <Skills />;
+      case 'experience': return <Experience />;
+      case 'education': return <Education />;
+      case 'certifications': return <Certifications />;
       case 'terminal': return <Terminal openApp={os.openApp} />;
       case 'github': return <Github />;
       case 'ai': return <AI />;
@@ -113,7 +119,7 @@ export default function OSPage() {
               </AnimatePresence>
             </div>
 
-            <div className="z-30 relative h-full pointer-events-none">
+            <div className="z-[650] relative h-full pointer-events-none">
               <StartMenu 
                 isOpen={os.isStartMenuOpen} 
                 onClose={() => os.setIsStartMenuOpen(false)} 

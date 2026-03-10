@@ -1,64 +1,104 @@
 
 "use client";
 
-import { ExternalLink, Github } from 'lucide-react';
-import Image from 'next/image';
+import { ExternalLink, Github, Code2, Layers, Cpu, Database } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const PROJECTS = [
   {
     id: 1,
-    title: 'Neon Commerce',
-    desc: 'High-performance e-commerce engine with real-time inventory.',
-    tags: ['Next.js', 'Stripe', 'Redis'],
-    img: 'https://picsum.photos/seed/p1/400/250'
+    title: 'DevOS',
+    desc: 'A browser-based portfolio operating system simulating a desktop environment with window management and file system.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Firebase'],
+    img: 'https://picsum.photos/seed/devos/600/400',
+    icon: Layers,
+    github: 'https://github.com/TechyGuy69/DevOS'
   },
   {
     id: 2,
-    title: 'Cyber Dashboard',
-    desc: 'Real-time analytics for decentralized financial protocols.',
-    tags: ['React', 'D3.js', 'Ethers'],
-    img: 'https://picsum.photos/seed/p2/400/250'
+    title: 'Student Management System',
+    desc: 'Java GUI application designed to manage student information and records with OOP principles.',
+    tags: ['Java', 'Swing', 'OOP'],
+    img: 'https://picsum.photos/seed/sms/600/400',
+    icon: Code2
   },
   {
     id: 3,
-    title: 'AI ChatOS',
-    desc: 'An operating system interface for interacting with LLMs.',
-    tags: ['TypeScript', 'GenKit', 'Gemini'],
-    img: 'https://picsum.photos/seed/p3/400/250'
+    title: 'ATM Simulation',
+    desc: 'A graphical ATM interface simulation built with Java for secure transaction processing.',
+    tags: ['Java', 'GUI'],
+    img: 'https://picsum.photos/seed/atm/600/400',
+    icon: Cpu
+  },
+  {
+    id: 4,
+    title: 'Swift Money',
+    desc: 'Personal finance tracking application for monitoring expenses and managing financial habits. IndeHub Hackathon 2025 project.',
+    tags: ['React', 'Finance', 'UI'],
+    img: 'https://picsum.photos/seed/swift/600/400',
+    icon: Database
+  },
+  {
+    id: 5,
+    title: 'Hand Tracker',
+    desc: 'Python application that tracks hand gestures to control media or system actions using Computer Vision.',
+    tags: ['Python', 'CV', 'AI'],
+    img: 'https://picsum.photos/seed/hand/600/400',
+    icon: Cpu
+  },
+  {
+    id: 6,
+    title: 'SQL Result Management',
+    desc: 'Oracle SQL database system for managing student results and calculating GPA automatically.',
+    tags: ['SQL', 'PL/SQL', 'Oracle'],
+    img: 'https://picsum.photos/seed/sql/600/400',
+    icon: Database
   }
 ];
 
 export function Projects() {
   return (
-    <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-      {PROJECTS.map((project) => (
-        <div key={project.id} className="group relative glass rounded-2xl overflow-hidden border-white/5 hover:border-primary/30 transition-all">
-          <div className="relative h-44 w-full">
+    <div className="p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 h-full overflow-y-auto custom-scrollbar">
+      {PROJECTS.map((project, idx) => (
+        <motion.div 
+          key={project.id}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: idx * 0.1 }}
+          className="group relative glass rounded-2xl overflow-hidden border-white/5 hover:border-primary/30 transition-all flex flex-col bg-white/[0.02]"
+        >
+          <div className="relative h-48 w-full">
             <img 
               src={project.img} 
               alt={project.title}
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <div className="absolute bottom-4 left-4 p-2 rounded-xl glass bg-white/10">
+              <project.icon className="w-6 h-6 text-primary" />
+            </div>
           </div>
-          <div className="p-5 space-y-3">
+          
+          <div className="p-6 space-y-4 flex-1 flex flex-col">
             <div className="flex justify-between items-start">
-              <h3 className="text-lg font-headline font-bold text-white group-hover:text-primary transition-colors">{project.title}</h3>
+              <h3 className="text-xl font-headline font-bold text-white group-hover:text-primary transition-colors">{project.title}</h3>
               <div className="flex gap-2">
-                <Github className="w-4 h-4 text-white/40 hover:text-white cursor-pointer" />
-                <ExternalLink className="w-4 h-4 text-white/40 hover:text-white cursor-pointer" />
+                {project.github && <a href={project.github} target="_blank" rel="noreferrer"><Github className="w-5 h-5 text-white/40 hover:text-white transition-colors" /></a>}
+                <ExternalLink className="w-5 h-5 text-white/40 hover:text-white transition-colors cursor-pointer" />
               </div>
             </div>
-            <p className="text-sm text-white/60 line-clamp-2 leading-relaxed">{project.desc}</p>
-            <div className="flex flex-wrap gap-2">
+            
+            <p className="text-sm text-white/60 leading-relaxed flex-1">{project.desc}</p>
+            
+            <div className="flex flex-wrap gap-2 pt-2">
               {project.tags.map(tag => (
-                <span key={tag} className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-bold text-white/40 tracking-wider">
+                <span key={tag} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-white/40 tracking-wider uppercase">
                   {tag}
                 </span>
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       ))}
     </div>
   );
