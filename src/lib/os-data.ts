@@ -12,7 +12,8 @@ import {
   Image as ImageIcon,
   GraduationCap,
   Award,
-  Gamepad2
+  Gamepad2,
+  Trash2
 } from 'lucide-react';
 
 export interface AppDefinition {
@@ -21,6 +22,7 @@ export interface AppDefinition {
   icon: any;
   color: string;
   component: string;
+  category?: 'portfolio' | 'app' | 'system';
 }
 
 export interface WallpaperDefinition {
@@ -58,19 +60,20 @@ export const WALLPAPERS: WallpaperDefinition[] = [
 ];
 
 export const APPLICATIONS: AppDefinition[] = [
-  { id: 'about', name: 'About Me', icon: User, color: '#7F55F7', component: 'About' },
-  { id: 'skills', name: 'Skills', icon: Cpu, color: '#F75590', component: 'Skills' },
-  { id: 'experience', name: 'Experience', icon: Briefcase, color: '#4ADE80', component: 'Experience' },
-  { id: 'education', name: 'Education', icon: GraduationCap, color: '#84CEFF', component: 'Education' },
-  { id: 'certifications', name: 'Certifications', icon: Award, color: '#FB923C', component: 'Certifications' },
-  { id: 'projects', name: 'Projects', icon: Gamepad2, color: '#FACC15', component: 'Projects' },
-  { id: 'terminal', name: 'Terminal', icon: TerminalIcon, color: '#4ADE80', component: 'Terminal' },
-  { id: 'github', name: 'GitHub', icon: Github, color: '#FFFFFF', component: 'Github' },
-  { id: 'ai', name: 'AI Assistant', icon: Code2, color: '#A78BFA', component: 'AI' },
-  { id: 'contact', name: 'Contact', icon: Mail, color: '#FB923C', component: 'Contact' },
-  { id: 'editor', name: 'Text Editor', icon: FileText, color: '#7F55F7', component: 'TextEditor' },
-  { id: 'explorer', name: 'Explorer', icon: FolderOpen, color: '#84CEFF', component: 'FileExplorer' },
-  { id: 'wallpaper-selector', name: 'Wallpapers', icon: ImageIcon, color: '#38BDF8', component: 'WallpaperSelector' },
+  { id: 'about', name: 'About Me', icon: User, color: '#7F55F7', component: 'About', category: 'portfolio' },
+  { id: 'skills', name: 'Skills', icon: Cpu, color: '#F75590', component: 'Skills', category: 'portfolio' },
+  { id: 'experience', name: 'Experience', icon: Briefcase, color: '#4ADE80', component: 'Experience', category: 'portfolio' },
+  { id: 'education', name: 'Education', icon: GraduationCap, color: '#84CEFF', component: 'Education', category: 'portfolio' },
+  { id: 'certifications', name: 'Certifications', icon: Award, color: '#FB923C', component: 'Certifications', category: 'portfolio' },
+  { id: 'projects', name: 'Projects', icon: Gamepad2, color: '#FACC15', component: 'Projects', category: 'portfolio' },
+  { id: 'terminal', name: 'Terminal', icon: TerminalIcon, color: '#4ADE80', component: 'Terminal', category: 'app' },
+  { id: 'github', name: 'GitHub', icon: Github, color: '#FFFFFF', component: 'Github', category: 'app' },
+  { id: 'ai', name: 'AI Assistant', icon: Code2, color: '#A78BFA', component: 'AI', category: 'app' },
+  { id: 'contact', name: 'Contact', icon: Mail, color: '#FB923C', component: 'Contact', category: 'portfolio' },
+  { id: 'editor', name: 'Text Editor', icon: FileText, color: '#7F55F7', component: 'TextEditor', category: 'app' },
+  { id: 'explorer', name: 'Explorer', icon: FolderOpen, color: '#84CEFF', component: 'FileExplorer', category: 'app' },
+  { id: 'wallpaper-selector', name: 'Settings', icon: ImageIcon, color: '#38BDF8', component: 'WallpaperSelector', category: 'app' },
+  { id: 'trash', name: 'Recycle Bin', icon: Trash2, color: '#94a3b8', component: 'Trash', category: 'system' },
 ];
 
 export const DEVELOPER_CONTEXT = `

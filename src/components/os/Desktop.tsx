@@ -22,6 +22,8 @@ interface DesktopProps {
   onShutdown: () => void;
 }
 
+const DESKTOP_SHORTCUTS = ['about', 'projects', 'trash'];
+
 export function Desktop({ 
   onOpenApp, 
   fileSystem,
@@ -57,7 +59,7 @@ export function Desktop({
         onRefresh();
         break;
       case 'change-wallpaper':
-        onOpenApp('wallpaper-selector', 'Wallpaper Settings');
+        onOpenApp('wallpaper-selector', 'Settings');
         break;
       case 'set-color':
         onAccentChange(payload);
@@ -75,9 +77,9 @@ export function Desktop({
       className="relative w-full h-full overflow-hidden"
       onContextMenu={handleContextMenu}
     >
-      {/* Static App Grid */}
+      {/* Important Shortcuts Grid */}
       <div className={cn("desktop-grid transition-opacity duration-300", isRefreshing && "opacity-40 scale-[0.99]")}>
-        {APPLICATIONS.filter(a => !['editor', 'explorer', 'wallpaper-selector'].includes(a.id)).map((app) => {
+        {APPLICATIONS.filter(a => DESKTOP_SHORTCUTS.includes(a.id)).map((app) => {
           const Icon = app.icon;
           return (
             <motion.button
@@ -104,7 +106,7 @@ export function Desktop({
         })}
       </div>
 
-      {/* Dynamic File System Items */}
+      {/* Dynamic File System Items (e.g. Resume.txt) */}
       <AnimatePresence>
         {desktopItems.map(item => (
           <DesktopItem 

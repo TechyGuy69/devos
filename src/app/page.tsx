@@ -29,6 +29,19 @@ import { Education } from '@/components/apps/Education';
 import { Experience } from '@/components/apps/Experience';
 import { Certifications } from '@/components/apps/Certifications';
 
+const Trash = () => {
+  const TrashIcon = APPLICATIONS.find(a => a.id === 'trash')?.icon;
+  
+  return (
+    <div className="h-full flex flex-col items-center justify-center text-white/20 p-8 space-y-4">
+      <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center">
+        {TrashIcon && <TrashIcon className="w-10 h-10" />}
+      </div>
+      <p className="text-sm font-medium tracking-widest uppercase">The Recycle Bin is empty</p>
+    </div>
+  );
+};
+
 export default function OSPage() {
   const os = useOS();
 
@@ -47,6 +60,7 @@ export default function OSPage() {
       case 'editor': return <TextEditor fileId={win.metadata?.fileId} />;
       case 'explorer': return <FileExplorer folderId={win.metadata?.folderId} />;
       case 'wallpaper-selector': return <WallpaperSelector />;
+      case 'trash': return <Trash />;
       default: return <div className="p-8">Application not found.</div>;
     }
   };
@@ -87,7 +101,7 @@ export default function OSPage() {
               renameItem={os.renameItem}
               updateItemPosition={os.updateItemPosition}
               onRefresh={() => {}}
-              onWallpaperChange={() => os.openApp('wallpaper-selector', 'Wallpaper Settings')}
+              onWallpaperChange={() => os.openApp('wallpaper-selector', 'Settings')}
               onAccentChange={os.setAccentColor}
               onShutdown={os.shutdown}
             />
@@ -125,6 +139,7 @@ export default function OSPage() {
                 onClose={() => os.setIsStartMenuOpen(false)} 
                 onOpenApp={os.openApp}
                 onShutdown={os.shutdown}
+                onRestart={os.restart}
               />
 
               <CommandPalette 
@@ -145,7 +160,7 @@ export default function OSPage() {
           </motion.div>
         )}
 
-        {os.powerState === 'shuttingDown' && (
+        {(os.powerState === 'shuttingDown' || os.powerState === 'restarting') && (
           <ShutdownScreen key="shutdown" onComplete={os.setPoweredOff} />
         )}
       </AnimatePresence>

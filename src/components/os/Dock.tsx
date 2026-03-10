@@ -18,6 +18,8 @@ interface DockProps {
   onOpenApp: (appId: string, name: string) => void;
 }
 
+const DOCK_APPS = ['terminal', 'projects', 'ai', 'explorer'];
+
 export function Dock({ 
   openWindows, 
   activeWindowId, 
@@ -54,7 +56,7 @@ export function Dock({
 
         {/* Application Icons */}
         <div className="flex items-center gap-1.5 px-1">
-          {APPLICATIONS.map((app) => {
+          {APPLICATIONS.filter(app => DOCK_APPS.includes(app.id)).map((app) => {
             const window = openWindows.find(w => w.appId === app.id);
             const isOpen = !!window;
             const isActive = window?.id === activeWindowId;

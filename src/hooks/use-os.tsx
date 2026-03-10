@@ -4,7 +4,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
 import { WALLPAPERS } from '@/lib/os-data';
 
-export type PowerState = 'booting' | 'running' | 'shuttingDown' | 'poweredOff';
+export type PowerState = 'booting' | 'running' | 'shuttingDown' | 'poweredOff' | 'restarting';
 
 export interface FSItem {
   id: string;
@@ -43,6 +43,7 @@ interface OSContextType {
   setIsCommandPaletteOpen: (open: boolean) => void;
   powerState: PowerState;
   shutdown: () => void;
+  restart: () => void;
   powerOn: () => void;
   setRunning: () => void;
   setPoweredOff: () => void;
@@ -80,10 +81,26 @@ export function OSProvider({ children }: { children: ReactNode }) {
     const savedFS = localStorage.getItem('devos_fs');
     if (savedFS) {
       try {
-        setFileSystem(JSON.parse(savedFS));
+        const parsed = JSON.parse(savedFS);
+        if (Array.isArray(parsed)) {
+          setFileSystem(parsed);
+        } else {
+          setFileSystem([]);
+        }
       } catch (e) {
         setFileSystem([]);
       }
+    } else {
+      // Default file on desktop
+      setFileSystem([{
+        id: 'resume-file',
+        name: 'Resume.txt',
+        type: 'file',
+        parentId: 'desktop',
+        x: 40,
+        y: 240,
+        content: "Usnish Banerjee\nFull-Stack Developer\n\nContact: banerjeeusnish2@gmail.com\nLocation: Kolkata, India\n\nSkills: React, Next.js, Node.js, Firebase, Java, Python\nEducation: BCA Student at Techno Main Salt Lake"
+      }]);
     }
 
     const savedAccent = localStorage.getItem('devos_accent');
@@ -113,7 +130,6 @@ export function OSProvider({ children }: { children: ReactNode }) {
 
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
-      // Application windows range: 600 - 700
       const currentMax = Math.max(600, ...prev.map((w) => w.zIndex));
       const nextZ = currentMax >= 700 ? 600 : currentMax + 1;
       
@@ -123,7 +139,6 @@ export function OSProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const openApp = useCallback((appId: string, title: string, metadata?: WindowInstance['metadata']) => {
-    // Close transient menus when opening an app
     setIsStartMenuOpen(false); 
     setIsCommandPaletteOpen(false);
 
@@ -135,7 +150,6 @@ export function OSProvider({ children }: { children: ReactNode }) {
       });
 
       if (existing) {
-        // App already open, just focus it
         setTimeout(() => focusWindow(existing.id), 0);
         return prev;
       }
@@ -151,7 +165,6 @@ export function OSProvider({ children }: { children: ReactNode }) {
       return [...prev, newWindow];
     });
 
-    // Handle focusing after mount to ensure state is active
     setTimeout(() => {
       setOpenWindows(prev => {
         const win = prev.find(w => {
@@ -189,6 +202,15 @@ export function OSProvider({ children }: { children: ReactNode }) {
     setIsCommandPaletteOpen(false);
     setPowerState('shuttingDown');
     sessionStorage.removeItem('portfolio_running');
+  }, []);
+
+  const restart = useCallback(() => {
+    setIsStartMenuOpen(false);
+    setIsCommandPaletteOpen(false);
+    setPowerState('shuttingDown');
+    setTimeout(() => {
+      setPowerState('booting');
+    }, 2000);
   }, []);
 
   const powerOn = useCallback(() => setPowerState('booting'), []);
@@ -249,7 +271,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
   const value = {
     openWindows, activeWindowId, openApp, closeWindow, minimizeWindow, toggleMaximize, focusWindow,
     isStartMenuOpen, setIsStartMenuOpen, isCommandPaletteOpen, setIsCommandPaletteOpen,
-    powerState, shutdown, powerOn, setRunning, setPoweredOff, isSystemInitialized,
+    powerState, shutdown, restart, powerOn, setRunning, setPoweredOff, isSystemInitialized,
     fileSystem, createItem, deleteItem, renameItem, updateItemPosition, updateFileContent,
     accentColor, setAccentColor, currentWallpaperId, setCurrentWallpaperId
   };
