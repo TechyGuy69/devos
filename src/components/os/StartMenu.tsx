@@ -4,6 +4,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { APPLICATIONS } from '@/lib/os-data';
 import { Power, Settings, UserCircle } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface StartMenuProps {
   isOpen: boolean;
@@ -28,9 +29,9 @@ export function StartMenu({ isOpen, onClose, onOpenApp, onShutdown }: StartMenuP
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed bottom-[80px] left-[20px] w-[400px] glass-dark rounded-2xl shadow-2xl border border-white/10 z-[650] overflow-hidden"
+            className="fixed bottom-[90px] left-[20px] w-[400px] max-h-[70vh] glass-dark rounded-2xl shadow-2xl border border-white/10 z-[650] flex flex-col overflow-hidden"
           >
-            <div className="p-6">
+            <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
               <div className="flex items-center gap-4 mb-8 p-3 glass rounded-xl border-white/5">
                 <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
                   <UserCircle className="w-8 h-8 text-primary" />
@@ -62,7 +63,7 @@ export function StartMenu({ isOpen, onClose, onOpenApp, onShutdown }: StartMenuP
               </div>
             </div>
 
-            <div className="px-6 py-4 border-t border-white/5 bg-white/5 flex justify-between items-center">
+            <div className="px-6 py-4 border-t border-white/5 bg-white/5 flex justify-between items-center shrink-0">
               <div className="flex gap-4">
                 <button className="p-2 hover:bg-white/10 rounded-lg transition-colors">
                   <Settings className="w-4 h-4 text-white/40" />

@@ -12,7 +12,7 @@ export function Wallpaper({ wallpaperId = 'aurora' }: WallpaperProps) {
   const wallpaper = WALLPAPERS.find(w => w.id === wallpaperId) || WALLPAPERS[0];
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden bg-[#0a0a0c]">
+    <div className="fixed inset-0 -z-50 overflow-hidden bg-[#0a0a0c]">
       <AnimatePresence mode="popLayout">
         <motion.div 
           key={wallpaper.id}

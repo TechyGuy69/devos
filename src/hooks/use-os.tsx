@@ -113,7 +113,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
 
   const focusWindow = useCallback((id: string) => {
     setOpenWindows((prev) => {
-      // BASE ZINDEX for windows starts at 600, capped at 700 to keep UI clean
+      // Application windows range: 600 - 700
       const currentMax = Math.max(600, ...prev.map((w) => w.zIndex));
       const nextZ = currentMax >= 700 ? 600 : currentMax + 1;
       
@@ -123,6 +123,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const openApp = useCallback((appId: string, title: string, metadata?: WindowInstance['metadata']) => {
+    // Close transient menus when opening an app
     setIsStartMenuOpen(false); 
     setIsCommandPaletteOpen(false);
 
@@ -134,6 +135,8 @@ export function OSProvider({ children }: { children: ReactNode }) {
       });
 
       if (existing) {
+        // App already open, just focus it
+        setTimeout(() => focusWindow(existing.id), 0);
         return prev;
       }
 
@@ -148,7 +151,7 @@ export function OSProvider({ children }: { children: ReactNode }) {
       return [...prev, newWindow];
     });
 
-    // Handle focusing after mount
+    // Handle focusing after mount to ensure state is active
     setTimeout(() => {
       setOpenWindows(prev => {
         const win = prev.find(w => {
@@ -157,16 +160,14 @@ export function OSProvider({ children }: { children: ReactNode }) {
           return w.appId === appId;
         });
         if (win) {
-          const currentMax = Math.max(600, ...prev.map((w) => w.zIndex));
-          const nextZ = currentMax >= 700 ? 600 : currentMax + 1;
           setActiveWindowId(win.id);
-          return prev.map(w => w.id === win.id ? { ...w, zIndex: nextZ, isMinimized: false } : w);
+          return prev.map(w => w.id === win.id ? { ...w, isMinimized: false } : w);
         }
         return prev;
       });
     }, 0);
 
-  }, []);
+  }, [focusWindow]);
 
   const closeWindow = useCallback((id: string) => {
     setOpenWindows((prev) => prev.filter((w) => w.id !== id));
