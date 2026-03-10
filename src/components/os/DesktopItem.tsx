@@ -61,7 +61,7 @@ export function DesktopItem({ item, onRename, onDelete, onPositionChange, onOpen
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.8 }}
-        className="absolute flex flex-col items-center gap-1 group w-20 cursor-default select-none z-[200]"
+        className="absolute flex flex-col items-center gap-1 group w-20 cursor-default select-none z-10"
         style={{ left: item.x, top: item.y }}
         onDoubleClick={onOpen}
         onContextMenu={handleRightClick}

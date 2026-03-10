@@ -91,22 +91,26 @@ export default function OSPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 w-full h-full z-10"
+            className="absolute inset-0 w-full h-full"
           >
-            <Desktop 
-              onOpenApp={os.openApp} 
-              fileSystem={os.fileSystem}
-              createItem={os.createItem}
-              deleteItem={os.deleteItem}
-              renameItem={os.renameItem}
-              updateItemPosition={os.updateItemPosition}
-              onRefresh={() => {}}
-              onWallpaperChange={() => os.openApp('wallpaper-selector', 'Settings')}
-              onAccentChange={os.setAccentColor}
-              onShutdown={os.shutdown}
-            />
+            {/* Desktop Layer: Contains Icons and background interaction */}
+            <div className="absolute inset-0 z-[100]">
+              <Desktop 
+                onOpenApp={os.openApp} 
+                fileSystem={os.fileSystem}
+                createItem={os.createItem}
+                deleteItem={os.deleteItem}
+                renameItem={os.renameItem}
+                updateItemPosition={os.updateItemPosition}
+                onRefresh={() => {}}
+                onWallpaperChange={() => os.openApp('wallpaper-selector', 'Settings')}
+                onAccentChange={os.setAccentColor}
+                onShutdown={os.shutdown}
+              />
+            </div>
 
-            <div className="absolute inset-0 pointer-events-none z-20">
+            {/* Window Layer: Contains all application windows */}
+            <div className="absolute inset-0 pointer-events-none z-[600]">
               <AnimatePresence mode="popLayout">
                 {os.openWindows.map((win) => {
                   const app = APPLICATIONS.find(a => a.id === win.appId);
@@ -133,7 +137,8 @@ export default function OSPage() {
               </AnimatePresence>
             </div>
 
-            <div className="z-[650] relative h-full pointer-events-none">
+            {/* System UI Layer: Start Menu, Dock, Command Palette */}
+            <div className="z-[800] relative h-full pointer-events-none">
               <StartMenu 
                 isOpen={os.isStartMenuOpen} 
                 onClose={() => os.setIsStartMenuOpen(false)} 
@@ -142,20 +147,22 @@ export default function OSPage() {
                 onRestart={os.restart}
               />
 
-              <CommandPalette 
-                isOpen={os.isCommandPaletteOpen} 
-                onClose={() => os.setIsCommandPaletteOpen(false)} 
-                onOpenApp={os.openApp} 
-              />
+              <div className="z-[900] pointer-events-auto">
+                <CommandPalette 
+                  isOpen={os.isCommandPaletteOpen} 
+                  onClose={() => os.setIsCommandPaletteOpen(false)} 
+                  onOpenApp={os.openApp} 
+                />
 
-              <Dock 
-                openWindows={os.openWindows} 
-                activeWindowId={os.activeWindowId}
-                onFocus={os.focusWindow}
-                onOpenApp={os.openApp}
-                onStartToggle={() => os.setIsStartMenuOpen(!os.isStartMenuOpen)}
-                onSearchToggle={() => os.setIsCommandPaletteOpen(true)}
-              />
+                <Dock 
+                  openWindows={os.openWindows} 
+                  activeWindowId={os.activeWindowId}
+                  onFocus={os.focusWindow}
+                  onOpenApp={os.openApp}
+                  onStartToggle={() => os.setIsStartMenuOpen(!os.isStartMenuOpen)}
+                  onSearchToggle={() => os.setIsCommandPaletteOpen(true)}
+                />
+              </div>
             </div>
           </motion.div>
         )}
