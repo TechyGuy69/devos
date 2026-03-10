@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useRef, useMemo } from 'react';
@@ -76,7 +75,7 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
   }, [os.fileSystem, onOpenApp, os.shutdown]);
 
   const filteredItems = useMemo(() => {
-    if (!query.trim()) return searchableItems.slice(0, 6);
+    if (!query.trim()) return searchableItems.slice(0, 10);
     const lowercaseQuery = query.toLowerCase();
     return searchableItems.filter(item => 
       item.name.toLowerCase().includes(lowercaseQuery) ||
@@ -115,7 +114,7 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[900] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[900] flex items-start md:items-center justify-center p-4 pt-20 md:pt-4">
           <motion.div 
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
@@ -144,7 +143,7 @@ export function CommandPalette({ isOpen, onClose, onOpenApp }: CommandPalettePro
               />
             </div>
 
-            <div className="max-h-[400px] overflow-y-auto p-2 custom-scrollbar">
+            <div className="max-h-[60vh] md:max-h-[400px] overflow-y-auto p-2 custom-scrollbar">
               {filteredItems.length > 0 ? (
                 <div className="space-y-1">
                   {filteredItems.map((item, index) => {

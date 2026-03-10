@@ -1,4 +1,3 @@
-
 "use client";
 
 import { ExternalLink, Github, Code2, Layers, Cpu, Database } from 'lucide-react';
@@ -58,48 +57,56 @@ const PROJECTS = [
 
 export function Projects() {
   return (
-    <div className="p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 h-full overflow-y-auto custom-scrollbar">
-      {PROJECTS.map((project, idx) => (
-        <motion.div 
-          key={project.id}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: idx * 0.1 }}
-          className="group relative glass rounded-2xl overflow-hidden border-white/5 hover:border-primary/30 transition-all flex flex-col bg-white/[0.02]"
-        >
-          <div className="relative h-48 w-full">
-            <img 
-              src={project.img} 
-              alt={project.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            <div className="absolute bottom-4 left-4 p-2 rounded-xl glass bg-white/10">
-              <project.icon className="w-6 h-6 text-primary" />
-            </div>
-          </div>
-          
-          <div className="p-6 space-y-4 flex-1 flex flex-col">
-            <div className="flex justify-between items-start">
-              <h3 className="text-xl font-headline font-bold text-white group-hover:text-primary transition-colors">{project.title}</h3>
-              <div className="flex gap-2">
-                {project.github && <a href={project.github} target="_blank" rel="noreferrer"><Github className="w-5 h-5 text-white/40 hover:text-white transition-colors" /></a>}
-                <ExternalLink className="w-5 h-5 text-white/40 hover:text-white transition-colors cursor-pointer" />
+    <div className="p-4 md:p-8 h-full">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        {PROJECTS.map((project, idx) => (
+          <motion.div 
+            key={project.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.1 }}
+            className="group relative glass rounded-2xl overflow-hidden border-white/5 hover:border-primary/30 transition-all flex flex-col bg-white/[0.02]"
+          >
+            <div className="relative h-40 md:h-48 w-full overflow-hidden">
+              <img 
+                src={project.img} 
+                alt={project.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute bottom-4 left-4 p-2 rounded-xl glass bg-white/10">
+                <project.icon className="w-5 h-5 md:w-6 md:h-6 text-primary" />
               </div>
             </div>
             
-            <p className="text-sm text-white/60 leading-relaxed flex-1">{project.desc}</p>
-            
-            <div className="flex flex-wrap gap-2 pt-2">
-              {project.tags.map(tag => (
-                <span key={tag} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-white/40 tracking-wider uppercase">
-                  {tag}
-                </span>
-              ))}
+            <div className="p-5 md:p-6 space-y-4 flex-1 flex flex-col">
+              <div className="flex justify-between items-start">
+                <h3 className="text-lg md:text-xl font-headline font-bold text-white group-hover:text-primary transition-colors">{project.title}</h3>
+                <div className="flex gap-3">
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noreferrer" title="View Source">
+                      <Github className="w-5 h-5 text-white/40 hover:text-white transition-colors" />
+                    </a>
+                  )}
+                  <a href="#" target="_blank" rel="noreferrer" title="View Live Demo">
+                    <ExternalLink className="w-5 h-5 text-white/40 hover:text-white transition-colors cursor-pointer" />
+                  </a>
+                </div>
+              </div>
+              
+              <p className="text-xs md:text-sm text-white/60 leading-relaxed flex-1">{project.desc}</p>
+              
+              <div className="flex flex-wrap gap-2 pt-2">
+                {project.tags.map(tag => (
+                  <span key={tag} className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[9px] md:text-[10px] font-bold text-white/40 tracking-wider uppercase">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        </motion.div>
-      ))}
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 }
