@@ -9,7 +9,7 @@ export function About() {
       <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
         <div className="w-40 h-40 rounded-3xl overflow-hidden glass neon-border p-1 shrink-0">
           <img 
-            src="https://picsum.photos/seed/usnish/400/400" 
+            src="https://github.com/TechyGuy69.png" 
             alt="Usnish Banerjee" 
             className="w-full h-full object-cover rounded-2xl"
           />
