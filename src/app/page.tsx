@@ -56,7 +56,7 @@ export default function OSPage() {
     >
       <Wallpaper wallpaperId={os.currentWallpaperId} />
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="sync">
         {os.powerState === 'poweredOff' && (
           <PowerOffScreen key="power-off" onPowerOn={os.powerOn} />
         )}
